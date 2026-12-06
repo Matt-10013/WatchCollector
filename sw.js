@@ -1,6 +1,6 @@
 // Network first, so a new upload to GitHub shows up on the next open. The cache is only an offline fallback for the app shell.
-const CACHE = 'watches-shell-v1';
-const SHELL = ['./', 'index.html', 'firebase-config.js', 'title-watches.svg', 'manifest.json', 'icon-192.png'];
+const CACHE = 'watches-shell-v2';
+const SHELL = ['./', 'index.html', 'firebase-config.js', 'title-watch-collector.svg', 'manifest.json', 'icon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

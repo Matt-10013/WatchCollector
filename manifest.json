@@ -1,5 +1,5 @@
 {
-  "name": "Watches",
+  "name": "Watch Collector",
   "short_name": "Watches",
   "description": "Private image catalog of watches built, purchased and admired",
   "start_url": "./",
@@ -9,7 +9,17 @@
   "theme_color": "#080b16",
   "orientation": "portrait-primary",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
