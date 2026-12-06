@@ -170,6 +170,7 @@ const DEMO = !firebaseConfig || !firebaseConfig.apiKey;
 const COLLECTIONS = ['Built', 'Purchased', 'Considering', 'Inspiration', 'Favorite'];
 const FB = 'https://www.gstatic.com/firebasejs/11.6.0/';
 const DISPLAY_MAX = 2048, THUMB_MAX = 900, READ_MAX = 1024;
+const KEEP = 'private, max-age=31536000, immutable'; // stored pictures never change, so a device may keep its copy for a year
 const FN = DEMO ? '' : `https://us-central1-${firebaseConfig.projectId}.cloudfunctions.net/`;
 
 // ---------- small helpers ----------
@@ -244,7 +245,7 @@ async function firebaseBackend() {
   const docRef = (name, id) => F.doc(db, `users/${user.uid}/${name}`, id);
   const put = async (path, blob, contentType) => {
     const { St, storage } = await stor(); const r = St.ref(storage, path);
-    await St.uploadBytes(r, blob, { contentType });
+    await St.uploadBytes(r, blob, { contentType, cacheControl: KEEP });
     return await St.getDownloadURL(r);
   };
   return {
@@ -274,7 +275,7 @@ async function firebaseBackend() {
       const displayUrl = v.display ? await put(base + 'display.jpg', v.display, 'image/jpeg') : origUrl;
       const thumbUrl = v.thumb ? await put(base + 'thumb.jpg', v.thumb, 'image/jpeg') : origUrl;
       const img = {
-        id, watchId, origPath, displayPath: v.display ? base + 'display.jpg' : '', thumbPath: v.thumb ? base + 'thumb.jpg' : '',
+        keep: 1, id, watchId, origPath, displayPath: v.display ? base + 'display.jpg' : '', thumbPath: v.thumb ? base + 'thumb.jpg' : '',
         origUrl, displayUrl, thumbUrl, thumbMax: v.thumb ? THUMB_MAX : 0, w: v.w, h: v.h, fileName: file.name || '', bytes: file.size || 0,
         source: 'own', sourceUrl: '', caption: '', order: Date.now(), createdAt: Date.now(),
       };
@@ -292,6 +293,11 @@ async function firebaseBackend() {
     async readImage(file) { const image = await readCopy(file); return image ? this.call('readWatchImage', { image }) : null; },
     readStored(im) { return this.call('readWatchImage', { imageId: im.id }); },
     importPage(url, tags) { return this.call('importPage', { url, tags }); },
+    // Marks an older photo's files as safe to keep on the device, so they stop being re-checked with the server on every view.
+    async keepFiles(img) {
+      const { St, storage } = await stor();
+      for (const p of [img.thumbPath, img.displayPath, img.origPath]) { if (p) { try { await St.updateMetadata(St.ref(storage, p), { cacheControl: KEEP }); } catch (e) { if (e.code !== 'storage/object-not-found') throw e; } } }
+    },
     async deleteImage(img) {
       const { St, storage } = await stor();
       for (const p of [img.origPath, img.displayPath, img.thumbPath]) {
@@ -373,6 +379,7 @@ function sharpen() {
 function refreshImage(im) {
   document.querySelectorAll('img[data-im]').forEach((el) => { if (el.dataset.im === im.id && !el.closest('.viewer, .adjust')) el.outerHTML = tile(im, el.alt, el.dataset.big === '1'); });
   sharpen();
+  if (S.ready && S.user && $('#wall-host')) { shown.wall = wallHtml(); shown.page = pageString(currentWatch()); }
 }
 
 let api;
@@ -540,8 +547,13 @@ function adjApply() {
   a.cx = Math.min(1 - 0.5 / w, Math.max(0.5 / w, a.cx)); a.cy = Math.min(1 - 0.5 / h, Math.max(0.5 / h, a.cy));
   el.setAttribute('style', frameStyle(frame(adjFocus(a, im), im.w, im.h)));
 }
+// What is on screen now, as the text it was built from. render() compares against these.
+const shown = { wall: null, page: null };
+// Everything except the wall: the watch page when one is open, and any sheet or menu above it.
+const pageString = (w) => (w ? watchHtml(w) : '') + (S.form ? formHtml() : '') + (S.quick ? quickHtml() : '') + (S.menu && !w ? menuHtml() : '') + (S.add && !w ? addHtml() : '') + (S.link ? linkHtml() : '') + (w && S.viewer ? viewerHtml(w) : '') + (w && S.sheet ? sheetHtml(w) : '') + (w && S.adjust ? adjustHtml() : '');
 function render() {
   const el = $('#app'); const r = route();
+  if (!S.ready || !S.user) { shown.wall = null; shown.page = null; }
   if (!S.ready) { if (!el.querySelector('.signin')) el.innerHTML = '<div class="signin"><h1><img src="title-watch-collector.svg" alt="Watch Collector"></h1></div>'; return; } // the title stays up while the app starts
   if (!S.user) {
     el.innerHTML = '<div class="signin"><h1><img src="title-watch-collector.svg" alt="Watch Collector"></h1><button class="link-btn" data-act="signin">Sign in</button></div>';
@@ -550,7 +562,14 @@ function render() {
   const w = r.view === 'watch' ? S.watches.find((x) => x.id === r.id) : null;
   if (r.view === 'watch' && !w) { location.hash = '#/'; return; }
   const keepFocus = document.activeElement && document.activeElement.id === 'q';
-  el.innerHTML = (w ? watchHtml(w) : wallHtml()) + (S.form ? formHtml() : '') + (S.quick ? quickHtml() : '') + (S.menu && !w ? menuHtml() : '') + (S.add && !w ? addHtml() : '') + (S.link ? linkHtml() : '') + (w && S.viewer ? viewerHtml(w) : '') + (w && S.sheet ? sheetHtml(w) : '') + (w && S.adjust ? adjustHtml() : '');
+  // The wall stays built while a watch page is open, and is only rebuilt when it would look different.
+  // Coming back to it is then instant: its pictures are already loaded and it is where it was left.
+  let wallHost = $('#wall-host'), pageHost = $('#page-host');
+  if (!wallHost) { el.innerHTML = '<div id="wall-host"></div><div id="page-host"></div>'; wallHost = $('#wall-host'); pageHost = $('#page-host'); shown.wall = null; shown.page = null; }
+  const wallStr = wallHtml(), pageStr = pageString(w);
+  if (wallStr !== shown.wall) { wallHost.innerHTML = wallStr; shown.wall = wallStr; }
+  wallHost.hidden = !!w;
+  if (pageStr !== shown.page) { pageHost.innerHTML = pageStr; shown.page = pageStr; }
   if (keepFocus && $('#q')) { const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   sharpen(); saveSnapSoon();
 }
@@ -646,6 +665,19 @@ async function frameMissing() {
       saveSnapSoon();
     }
   } finally { S.framing = false; }
+}
+// One-time tidy-up for photos stored before pictures were marked as safe to keep on the device.
+let keeping = false;
+async function keepOld() {
+  if (keeping || DEMO || !api.keepFiles) return; keeping = true;
+  try {
+    for (const id of S.images.filter((i) => !i.keep && i.thumbPath).slice(0, 80).map((i) => i.id)) {
+      const im = S.images.find((i) => i.id === id); if (!im || im.keep) continue;
+      try { await api.keepFiles(im); const cur = S.images.find((i) => i.id === id); if (cur) { cur.keep = 1; await api.saveImage(cur); } } // the record is saved from its current state, so a framing saved meanwhile is not lost
+      catch (e) { console.warn('keepOld stopped', e); return; }
+    }
+    saveSnapSoon();
+  } finally { keeping = false; }
 }
 // ---------- adding from a web page ----------
 const urlIn = (text) => { const t = String(text || '').trim(); const m = /https?:\/\/[^\s"'<>]+/i.exec(t); if (m) return m[0]; return /^(www\.)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(t) ? 'https://' + t : ''; };
@@ -848,7 +880,7 @@ document.addEventListener('touchcancel', swipeEnd, { passive: true });
     if (!T.data) T.data = performance.now(); if (!T.wall) T.wall = T.data;
     S.live = true; goLive(backend);
     if (!formOpen() && !S.viewer) render(); else saveSnapSoon();
-    frameMissing();
+    frameMissing().then(keepOld);
   });
   if (!DEMO && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
