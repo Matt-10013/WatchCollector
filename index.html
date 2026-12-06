@@ -35,7 +35,8 @@ a{color:inherit;text-decoration:none}
 .head-row{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:8px}
 .head-side{flex:1;display:flex;align-items:center;min-width:44px}
 .head-side.right{justify-content:flex-end}
-.title-img{display:block;width:195px;height:40px;max-width:100%}
+.title-img{display:block;width:172px;height:35px;max-width:100%}
+.icon-btn.end{margin-left:0;margin-right:-10px}
 .icon-btn{width:44px;height:44px;margin-left:-10px;padding:0;border:none;background:none;color:var(--silver);display:flex;align-items:center;justify-content:center}
 .status{font-size:.8rem;line-height:20px;color:var(--silver);margin-bottom:12px}
 .status button{border:none;background:none;color:var(--silver);text-decoration:underline;font-size:inherit;padding:0 0 0 8px;height:20px}
@@ -59,15 +60,17 @@ a{color:inherit;text-decoration:none}
 .empty{padding:56px 0;text-align:center;color:var(--muted);font-size:.9rem;line-height:1.6}
 
 /* watch page */
-.hero{position:relative;width:100%;aspect-ratio:4/3;max-height:520px;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--surface2);margin:0 0 24px;padding:0;display:block}
-.hero img{width:100%;height:100%;object-fit:cover;display:block}
-.counter{position:absolute;top:12px;right:12px;padding:2px 10px;border-radius:12px;background:rgba(8,11,22,.7);font-size:.8rem;line-height:20px;font-variant-numeric:lining-nums;color:#fff}
-.plate{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:20px}
-.plate h1.untitled{color:var(--muted);text-shadow:none}
-.plate h1{font-size:1.6rem;line-height:34px;font-weight:400;color:var(--face);text-shadow:0 1px 0 #7b808d,0 2px 4px rgba(0,0,0,.75);margin-bottom:4px;overflow-wrap:anywhere}
-.plate .maker{font-size:.82rem;line-height:18px;color:var(--silver2);letter-spacing:1px;margin-bottom:12px}
+.hero{display:flex;justify-content:center;width:100%;padding:0;border:none;background:none;margin:0 0 20px}
+.hero img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:12px}
+.hero.none{position:relative;aspect-ratio:4/3;border:1px solid var(--border);border-radius:12px;background:var(--surface2)}
+.wtitle{margin-bottom:28px}
+.wtitle h1{font-size:1.7rem;line-height:36px;font-weight:400;color:var(--face);text-shadow:0 1px 0 #7b808d,0 2px 4px rgba(0,0,0,.75);overflow-wrap:anywhere}
+.wtitle h1.untitled{color:var(--muted);text-shadow:none}
+.wtitle .maker{font-size:.9rem;line-height:20px;color:var(--silver2);margin-top:4px}
+.wtitle .cats{font-size:.68rem;line-height:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.wtitle .roam{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;font-size:.82rem;color:var(--silver);text-decoration:underline}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+img.fit{position:absolute;max-width:none;object-fit:fill}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border-radius:8px;font-size:.82rem;font-weight:700;letter-spacing:.5px;border:1px solid var(--border);background:transparent;color:var(--text)}
 .btn.metal{border:none;background:var(--metal);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 4px rgba(0,0,0,.5);color:var(--bg)}
 .btn.danger{border-color:var(--red);color:var(--red)}
@@ -87,14 +90,24 @@ a{color:inherit;text-decoration:none}
 
 /* menu */
 .menu-bg{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6)}
-.menu{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}
-.search{position:relative;margin-bottom:8px}
+.menu{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));max-width:420px;max-height:calc(100dvh - 24px);overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 16px 16px}
+.search{position:relative;margin:8px 0}
 .search svg{position:absolute;left:14px;top:14px;color:var(--muted)}
 .search input{width:100%;height:48px;padding:0 16px 0 44px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:1rem}
 .search input:focus,.fi:focus{outline:none;border-color:var(--silver2)}
 .search input::placeholder,.fi::placeholder{color:var(--muted)}
-.menu-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.menu.right{left:auto;width:min(280px,calc(100% - 24px))}
+.menu-bg.top{z-index:250}
+.menu-row.danger{color:var(--red)}
+.menu-row:last-child{border-bottom:none}
+.menu-row{display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 4px;border:none;border-bottom:1px solid var(--border);background:none;font-size:1rem;color:var(--text);text-align:left}
+.menu-row svg{color:var(--muted);flex-shrink:0}
+.menu-row.on{color:var(--face);text-shadow:var(--raised)}
+.menu-row .tick{margin-left:auto;width:10px;height:10px;border-radius:50%;background:var(--metal)}
+.menu-label{font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:16px 4px 4px}
+.menu-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
 .menu-foot span{font-size:.75rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.add-btn{height:36px;padding:0 15px;border:none;border-radius:18px;background:var(--metal);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 4px rgba(0,0,0,.5);color:var(--bg);font-size:.74rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
 
 /* form sheet */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto}
@@ -121,7 +134,6 @@ a{color:inherit;text-decoration:none}
 .viewer-stage img{max-width:100%;max-height:100%;object-fit:contain}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(8,11,22,.6);color:#fff;display:flex;align-items:center;justify-content:center}
 .nav.prev{left:10px}.nav.next{right:10px}
-.viewer-bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
 
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;max-width:calc(100% - 32px);padding:12px 18px;border-radius:10px;background:var(--surface3);border:1px solid var(--border);font-size:.85rem;line-height:1.4}
 .toast.err{border-color:var(--red);color:#ffd6d6}
@@ -149,7 +161,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const icon = (p, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const I = {
   back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', out: '<path d="M8 16L16 8M9 8h7v7"/>',
-  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
 };
 let toastTimer;
 function toast(msg, isErr = false) {
@@ -225,6 +237,7 @@ async function firebaseBackend() {
       return { watches: w.docs.map((d) => d.data()), images: i.docs.map((d) => d.data()) };
     },
     saveWatch: (w) => F.setDoc(docRef('watches', w.id), w),
+    saveImage: (im) => F.setDoc(docRef('images', im.id), im),
     async deleteWatch(w, imgs) {
       for (const im of imgs) await this.deleteImage(im);
       await F.deleteDoc(docRef('watches', w.id));
@@ -278,21 +291,34 @@ function demoBackend() {
     signIn: async () => {}, signOut: async () => {},
     load: async () => ({ watches: [...watches], images: [...images] }),
     saveWatch: async (w) => { const i = watches.findIndex((x) => x.id === w.id); if (i < 0) watches.push(w); else watches[i] = w; },
+    saveImage: async (im) => { const i = images.findIndex((x) => x.id === im.id); if (i >= 0) images[i] = im; },
     deleteWatch: async (w, imgs) => { imgs.forEach((im) => images.splice(images.findIndex((x) => x.id === im.id), 1)); watches.splice(watches.findIndex((x) => x.id === w.id), 1); },
     addImage: async (watchId, file) => {
       const v = await variants(file); const u = URL.createObjectURL(file);
       const img = { id: uid(), watchId, origUrl: u, displayUrl: v.display ? URL.createObjectURL(v.display) : u, thumbUrl: v.thumb ? URL.createObjectURL(v.thumb) : u, thumbMax: v.thumb ? THUMB_MAX : 0, w: v.w, h: v.h, fileName: file.name, bytes: file.size, source: 'own', order: Date.now(), createdAt: Date.now() };
       images.push(img); return img;
     },
-    readImage: async (file) => (/read/i.test(file.name || '') ? { name: 'Demo Name', maker: 'Demo Maker', price: '$1,000' } : { name: '', maker: '', price: '' }),
+    readImage: async (file) => ({ ...(/read/i.test(file.name || '') ? { name: 'Demo Name', maker: 'Demo Maker', price: '$1,000' } : { name: '', maker: '', price: '' }), box: /nobox/i.test(file.name || '') ? null : { x: 0.25, y: 0.1667, w: 0.5, h: 0.6667 } }),
     deleteImage: async (img) => { images.splice(images.findIndex((x) => x.id === img.id), 1); },
   };
 }
 
 // ---------- state ----------
-const S = { ready: false, user: null, watches: [], images: [], filter: 'All', q: '', heroId: '', form: null, viewer: null, busy: '', armed: '', menu: false, quick: null, readOff: false };
+const S = { ready: false, user: null, watches: [], images: [], filter: 'All', q: '', heroId: '', form: null, viewer: null, busy: '', armed: '', menu: false, searchOpen: false, sheet: '', quick: null, readOff: false };
 const nameOf = (w) => (w.name || '').trim() || 'Untitled watch';
 const small = (im) => ((im.thumbMax || 0) >= 900 ? im.thumbUrl : im.displayUrl);
+// A square tile. When the app knows where the watch sits in the photo (im.focus, fractions of the image),
+// it zooms and centres so the watch fills about three quarters of the tile. Otherwise it centre-crops.
+function tile(im, alt) {
+  const f = im.focus, W = im.w, H = im.h;
+  if (!f || !W || !H) return `<img src="${esc(small(im))}" alt="${esc(alt)}" loading="lazy">`;
+  const cover = 1 / Math.min(W, H);
+  const s = Math.min(Math.max(0.76 / Math.max(f.w * W, f.h * H), cover), cover * 3);
+  const w = W * s, h = H * s;
+  const left = Math.min(0, Math.max(1 - w, 0.5 - (f.x + f.w / 2) * w)), top = Math.min(0, Math.max(1 - h, 0.5 - (f.y + f.h / 2) * h));
+  const pct = (n) => (n * 100).toFixed(2) + '%';
+  return `<img class="fit" src="${esc(s / cover > 1.5 ? im.displayUrl : small(im))}" alt="${esc(alt)}" loading="lazy" style="width:${pct(w)};height:${pct(h)};left:${pct(left)};top:${pct(top)}">`;
+}
 let api;
 const route = () => { const m = /^#\/w\/(.+)$/.exec(location.hash); return m ? { view: 'watch', id: m[1] } : { view: 'wall' }; };
 const imagesOf = (wid) => S.images.filter((i) => i.watchId === wid).sort((a, b) => a.order - b.order);
@@ -313,32 +339,31 @@ function wallHtml() {
     .sort((a, b) => b.createdAt - a.createdAt);
   const cards = list.map((w) => {
     const c = coverOf(w);
-    return `<a class="card" href="#/w/${esc(w.id)}"><div class="card-img">${c ? `<img src="${esc(small(c))}" alt="${esc(nameOf(w))}" loading="lazy">` : '<span class="noimg">No image</span>'}${(w.tags || []).includes('Built') ? '<span class="mono" aria-hidden="true">M</span>' : ''}</div><div class="card-name">${esc(nameOf(w))}</div><div class="card-maker">${esc([w.maker, w.price].filter(Boolean).join(' · '))}</div></a>`;
+    return `<a class="card" href="#/w/${esc(w.id)}"><div class="card-img">${c ? tile(c, nameOf(w)) : '<span class="noimg">No image</span>'}${(w.tags || []).includes('Built') ? '<span class="mono" aria-hidden="true">M</span>' : ''}</div><div class="card-name">${esc(nameOf(w))}</div><div class="card-maker">${esc([w.maker, w.price].filter(Boolean).join(' · '))}</div></a>`;
   }).join('');
   const nImg = S.images.length, nW = S.watches.length;
   return `<div class="wrap" data-drop="wall">
-${headHtml(`<button class="icon-btn" data-act="menu" aria-label="Menu">${icon(I.menu, 22)}</button>`, '<h1><img class="title-img" src="title-watch-collector.svg" alt="Watch Collector"></h1>', '<button class="link-btn silver" data-act="new">+ Add</button>')}
+${headHtml(`<button class="icon-btn" data-act="menu" aria-label="Menu">${icon(I.menu, 22)}</button>`, '<h1><img class="title-img" src="title-watch-collector.svg" alt="Watch Collector"></h1>', '<button class="add-btn" data-act="new">Add</button>')}
 ${S.busy ? `<div class="status" role="status">${esc(S.busy)}</div>` : ''}
 ${q ? `<div class="status">Search: ${esc(S.q.trim())}<button data-act="clear-q">Clear</button></div>` : ''}
-<div class="chips">${['All', ...COLLECTIONS].map((c) => `<button class="chip${S.filter === c ? ' on' : ''}" data-act="filter" data-v="${c}">${c}</button>`).join('')}</div>
+${S.filter !== 'All' ? `<div class="status">Showing: ${esc(S.filter)}<button data-act="filter" data-v="All">Show all</button></div>` : ''}
 <div class="count">${nW} ${nW === 1 ? 'watch' : 'watches'}, ${nImg} ${nImg === 1 ? 'image' : 'images'}</div>
-${list.length ? `<div class="grid">${cards}</div>` : `<div class="empty">${nW ? 'No watches match.' : 'No watches yet.<br>Tap + Add and choose a photo.'}</div>`}
+${list.length ? `<div class="grid">${cards}</div>` : `<div class="empty">${nW ? 'No watches match.' : 'No watches yet.<br>Tap Add and choose a photo.'}</div>`}
 </div>`;
 }
 function watchHtml(w) {
   const imgs = imagesOf(w.id);
   const hero = imgs.find((i) => i.id === S.heroId) || coverOf(w);
-  const hi = hero ? imgs.indexOf(hero) : -1;
   const cov = coverOf(w);
-  const thumbs = imgs.map((im, k) => `<button class="thumb${hero && im.id === hero.id ? ' on' : ''}" data-act="hero" data-id="${esc(im.id)}" aria-label="Show image ${k + 1}"><img src="${esc(small(im))}" alt="" loading="lazy"><span class="n" aria-hidden="true">${k + 1}</span>${cov && cov.id === im.id ? '<span class="cover-dot" title="Cover"></span>' : ''}</button>`).join('');
+  const thumbs = imgs.map((im, k) => `<button class="thumb${hero && im.id === hero.id ? ' on' : ''}" data-act="hero" data-id="${esc(im.id)}" aria-label="Show image ${k + 1}">${tile(im, '')}<span class="n" aria-hidden="true">${k + 1}</span>${cov && cov.id === im.id ? '<span class="cover-dot" title="Cover"></span>' : ''}</button>`).join('');
   const sub = [w.maker, w.price].filter(Boolean).join(' · ');
+  const cats = COLLECTIONS.filter((c) => (w.tags || []).includes(c));
   return `<div class="wrap" data-drop="watch">
-${headHtml(`<a class="link-btn" href="#/">${icon(I.back, 18)}Back</a>`, '', '<button class="link-btn silver" data-act="edit">Edit</button>')}
-${hero ? `<button class="hero" data-act="view" data-id="${esc(hero.id)}" aria-label="Open image full screen"><img src="${esc(hero.displayUrl)}" alt="${esc(nameOf(w))}"><span class="counter">${hi + 1} / ${imgs.length}</span></button>` : '<div class="hero"><span class="noimg">No image</span></div>'}
-<div class="plate"><h1${w.name ? '' : ' class="untitled"'}>${esc(nameOf(w))}</h1>${sub ? `<div class="maker">${esc(sub)}</div>` : ''}<div class="tags">${COLLECTIONS.map((c) => { const on = (w.tags || []).includes(c); return `<button class="chip${on ? ' on' : ''}" data-act="toggle-tag" data-v="${c}" aria-pressed="${on}">${c}</button>`; }).join('')}</div></div>
-<div class="actions">${w.roamUrl ? `<a class="btn metal" href="${esc(w.roamUrl)}" target="_blank" rel="noopener">Open in Roam${icon(I.out, 16)}</a>` : ''}<button class="btn" data-act="addimg" ${S.busy ? 'disabled' : ''}>${S.busy ? esc(S.busy) : 'Add images'}</button></div>
-<h2 class="label">Images</h2>
-${imgs.length ? `<div class="thumbs">${thumbs}</div>` : '<div class="empty">No images yet.</div>'}
+${headHtml(`<a class="link-btn" href="#/">${icon(I.back, 18)}Back</a>`, '', `<button class="icon-btn end" data-act="sheet-watch" aria-label="Watch menu">${icon(I.more, 22)}</button>`)}
+${S.busy ? `<div class="status" role="status">${esc(S.busy)}</div>` : ''}
+${hero ? `<button class="hero" data-act="view" data-id="${esc(hero.id)}" aria-label="Open image full screen"><img src="${esc(hero.displayUrl)}" alt="${esc(nameOf(w))}"></button>` : '<div class="hero none"><span class="noimg">No image</span></div>'}
+<div class="wtitle"><h1${w.name ? '' : ' class="untitled"'}>${esc(nameOf(w))}</h1>${sub ? `<div class="maker">${esc(sub)}</div>` : ''}${cats.length ? `<div class="cats">${cats.join(' · ')}</div>` : ''}${w.roamUrl ? `<a class="roam" href="${esc(w.roamUrl)}" target="_blank" rel="noopener">Open in Roam${icon(I.out, 16)}</a>` : ''}</div>
+${imgs.length > 1 ? `<h2 class="label">Images</h2><div class="thumbs">${thumbs}</div>` : ''}
 </div>`;
 }
 function formHtml() {
@@ -349,6 +374,7 @@ function formHtml() {
 <div class="fg"><label class="fl" for="f-name">Name</label><input class="fi" id="f-name" value="${esc(f.name)}" placeholder="Optional" autocomplete="off"></div>
 <div class="fg"><label class="fl" for="f-maker">Maker</label><input class="fi" id="f-maker" value="${esc(f.maker)}" placeholder="Optional" autocomplete="off"></div>
 <div class="fg"><label class="fl" for="f-price">Price</label><input class="fi" id="f-price" value="${esc(f.price)}" placeholder="Optional" autocomplete="off"></div>
+<div class="fg"><span class="fl">Categories</span><div class="tags">${COLLECTIONS.map((c) => `<button type="button" class="chip${f.tags.includes(c) ? ' on' : ''}" data-act="form-tag" data-v="${c}" aria-pressed="${f.tags.includes(c)}">${c}</button>`).join('')}</div></div>
 <div class="fg"><label class="fl" for="f-roam">Roam page link</label><input class="fi" id="f-roam" type="url" inputmode="url" value="${esc(f.roamUrl)}" placeholder="Optional. Paste the page address from Roam." autocomplete="off"></div>
 </div>
 <div class="sheet-foot">
@@ -365,21 +391,36 @@ function quickHtml() {
 </div></div>`;
 }
 function menuHtml() {
+  const rows = ['All', ...COLLECTIONS].map((c) => `<button class="menu-row${S.filter === c ? ' on' : ''}" data-act="filter" data-v="${c}" aria-pressed="${S.filter === c}">${c}${S.filter === c ? '<span class="tick" aria-hidden="true"></span>' : ''}</button>`).join('');
   return `<div class="menu-bg" data-act="menu-bg"><div class="menu" role="dialog" aria-label="Menu">
-<div class="search">${icon(I.search)}<input id="q" type="search" placeholder="Search watches" aria-label="Search watches" value="${esc(S.q)}" enterkeyhint="search"></div>
-<div class="menu-foot"><span>${esc(S.user ? S.user.name : '')}</span>${DEMO ? '' : '<button class="link-btn" data-act="signout">Sign out</button>'}<button class="link-btn silver" data-act="menu-close">Done</button></div>
+${S.searchOpen
+    ? `<div class="search">${icon(I.search)}<input id="q" type="search" placeholder="Search watches" aria-label="Search watches" value="${esc(S.q)}" enterkeyhint="search"></div>`
+    : `<button class="menu-row" data-act="search-open">${icon(I.search)}Search</button>`}
+<div class="menu-label">Show</div>
+${rows}
+<div class="menu-foot">${DEMO ? '<span>Demo</span>' : '<button class="link-btn" data-act="signout">Sign out</button>'}<button class="link-btn silver" data-act="menu-close">Done</button></div>
 </div></div>`;
 }
 function viewerHtml(w) {
   const imgs = imagesOf(w.id); const k = Math.max(0, imgs.findIndex((i) => i.id === S.viewer));
   const im = imgs[k]; if (!im) return '';
-  const isCover = coverOf(w) && coverOf(w).id === im.id;
   return `<div class="viewer" role="dialog" aria-label="Image viewer">
-<div class="viewer-top"><button class="link-btn" data-act="view-close">${icon(I.close)} Close</button><span>${k + 1} / ${imgs.length}</span></div>
+<div class="viewer-top"><button class="link-btn" data-act="view-close">${icon(I.close)} Close</button><span>${k + 1} / ${imgs.length}</span><button class="icon-btn end" data-act="sheet-viewer" aria-label="Image menu">${icon(I.more, 22)}</button></div>
 <div class="viewer-stage" id="stage"><img src="${esc(im.displayUrl)}" alt="${esc(nameOf(w))} image ${k + 1}">
 ${imgs.length > 1 ? `<button class="nav prev" data-act="view-step" data-d="-1" aria-label="Previous image">${icon(I.back)}</button><button class="nav next" data-act="view-step" data-d="1" aria-label="Next image">${icon(I.next)}</button>` : ''}</div>
-<div class="viewer-bar"><button class="btn" data-act="cover" ${isCover ? 'disabled' : ''}>${isCover ? 'Cover image' : 'Set as cover'}</button><a class="btn" href="${esc(im.origUrl)}" target="_blank" rel="noopener">Open original</a><button class="btn danger" data-act="del-img">${S.armed === 'img' ? 'Tap again to delete' : 'Delete'}</button></div>
 </div>`;
+}
+// The small menus: one for the watch page, one for the full-screen image.
+function sheetHtml(w) {
+  let rows = '';
+  if (S.sheet === 'watch') {
+    rows = `<button class="menu-row" data-act="addimg">Add images</button><button class="menu-row" data-act="edit">Edit</button>`;
+  } else {
+    const im = S.images.find((i) => i.id === S.viewer); if (!im) return '';
+    const isCover = coverOf(w) && coverOf(w).id === im.id;
+    rows = `${isCover ? '<div class="menu-row on">This is the cover<span class="tick" aria-hidden="true"></span></div>' : '<button class="menu-row" data-act="cover">Make it the cover</button>'}<a class="menu-row" href="${esc(im.origUrl)}" target="_blank" rel="noopener" data-act="sheet-close">Open original</a><button class="menu-row danger" data-act="del-img">${S.armed === 'img' ? 'Tap again to delete' : 'Delete image'}</button>`;
+  }
+  return `<div class="menu-bg top" data-act="sheet-bg"><div class="menu right" role="dialog" aria-label="Menu">${rows}</div></div>`;
 }
 function render() {
   const el = $('#app'); const r = route();
@@ -391,7 +432,7 @@ function render() {
   const w = r.view === 'watch' ? S.watches.find((x) => x.id === r.id) : null;
   if (r.view === 'watch' && !w) { location.hash = '#/'; return; }
   const keepFocus = document.activeElement && document.activeElement.id === 'q';
-  el.innerHTML = (w ? watchHtml(w) : wallHtml()) + (S.form ? formHtml() : '') + (S.quick ? quickHtml() : '') + (S.menu && !w ? menuHtml() : '') + (w && S.viewer ? viewerHtml(w) : '');
+  el.innerHTML = (w ? watchHtml(w) : wallHtml()) + (S.form ? formHtml() : '') + (S.quick ? quickHtml() : '') + (S.menu && !w ? menuHtml() : '') + (w && S.viewer ? viewerHtml(w) : '') + (w && S.sheet ? sheetHtml(w) : '');
   if (keepFocus && $('#q')) { const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
 }
 
@@ -401,7 +442,7 @@ const isImage = (f) => f && (f.type.startsWith('image/') || /\.(heic|heif|jpe?g|
 const blankWatch = () => ({ id: uid(), name: '', maker: '', price: '', tags: [], roamUrl: '', coverId: '', createdAt: Date.now(), updatedAt: Date.now() });
 function openForm(w) {
   S.armed = '';
-  S.form = { id: w.id, name: w.name || '', maker: w.maker || '', price: w.price || '', roamUrl: w.roamUrl || '' };
+  S.form = { id: w.id, name: w.name || '', maker: w.maker || '', price: w.price || '', tags: [...(w.tags || [])], roamUrl: w.roamUrl || '' };
   render();
 }
 function syncForm() { const f = S.form; if (!f) return; f.name = $('#f-name').value; f.maker = $('#f-maker').value; f.price = $('#f-price').value; f.roamUrl = $('#f-roam').value; }
@@ -419,27 +460,41 @@ function stageFiles(files) {
   if (list.length === 1) { createFromPhotos([list]); return; }
   S.menu = false; S.quick = { files: list.map((file) => ({ file, url: URL.createObjectURL(file) })) }; render();
 }
-async function uploadTo(w, files, label = '') {
-  let done = 0, firstErr = null;
+async function uploadTo(w, files, label = '', fill = false) {
+  let done = 0, firstErr = null; const pairs = [];
   for (const file of files) {
     S.busy = `${label}Uploading ${done + 1} of ${files.length}`; render();
-    try { const img = await api.addImage(w.id, file); S.images.push(img); done++; } catch (e) { console.error(e); firstErr = firstErr || e; }
+    try { const img = await api.addImage(w.id, file); S.images.push(img); pairs.push([img, file]); done++; } catch (e) { console.error(e); firstErr = firstErr || e; }
   }
   S.busy = ''; render();
   if (firstErr) toast(`Saved ${done} of ${files.length}. Image save failed: ${errText(firstErr)}`, true);
   else if (!label) toast(done === 1 ? 'Image saved' : `${done} images saved`);
+  readAll(w, pairs, fill);
   return done;
 }
-// Reads name, maker and price off the first photo. Fills only fields that are still empty.
-async function autoRead(w, file) {
-  if (S.readOff) return;
-  let got;
-  try { got = await api.readImage(file); } catch (e) { console.warn('Reading from the image is unavailable', e); S.readOff = true; return; }
-  const cur = S.watches.find((x) => x.id === w.id); if (!got || !cur) return;
-  const patch = {};
-  for (const k of ['name', 'maker', 'price']) { const v = typeof got[k] === 'string' ? got[k].trim().slice(0, 120) : ''; if (v && !(cur[k] || '').trim()) patch[k] = v; }
-  if (!Object.keys(patch).length) return;
-  try { await patchWatch(cur, patch); render(); toast('Read from the image: ' + [patch.name, patch.maker, patch.price].filter(Boolean).join(', ')); } catch (e) { console.error(e); }
+// After a photo is saved, ask the reader where the watch sits in it, so tiles can frame it.
+// For the first photo of a new watch it also fills name, maker and price, but only fields still empty.
+async function readAll(w, pairs, fill) {
+  for (let k = 0; k < pairs.length; k++) {
+    if (S.readOff) return;
+    const [img, file] = pairs[k];
+    let got;
+    try { got = await api.readImage(file); } catch (e) { console.warn('Reading from the image is unavailable', e); S.readOff = true; return; }
+    if (!got) continue;
+    const b = got.box, cur = S.images.find((i) => i.id === img.id);
+    if (cur && b && [b.x, b.y, b.w, b.h].every((n) => typeof n === 'number' && isFinite(n)) && b.w > 0.04 && b.h > 0.04) {
+      const c01 = (n) => Math.min(1, Math.max(0, n));
+      cur.focus = { x: c01(b.x), y: c01(b.y), w: c01(b.w), h: c01(b.h) };
+      try { await api.saveImage(cur); } catch (e) { console.error(e); }
+    }
+    const curW = S.watches.find((x) => x.id === w.id);
+    if (fill && k === 0 && curW) {
+      const patch = {};
+      for (const key of ['name', 'maker', 'price']) { const v = typeof got[key] === 'string' ? got[key].trim().slice(0, 120) : ''; if (v && !(curW[key] || '').trim()) patch[key] = v; }
+      if (Object.keys(patch).length) { try { await patchWatch(curW, patch); toast('Read from the image: ' + [patch.name, patch.maker, patch.price].filter(Boolean).join(', ')); } catch (e) { console.error(e); } }
+    }
+    render();
+  }
 }
 async function createFromPhotos(groups) {
   S.quick = null; const made = [];
@@ -448,8 +503,7 @@ async function createFromPhotos(groups) {
     try { await api.saveWatch(w); } catch (e) { console.error(e); S.busy = ''; render(); toast('Save failed: ' + errText(e), true); return; }
     S.watches.push(w); made.push(w);
     if (groups.length === 1) location.hash = '#/w/' + w.id;
-    const done = await uploadTo(w, groups[g], groups.length > 1 ? `Watch ${g + 1} of ${groups.length}. ` : '');
-    if (done) autoRead(w, groups[g][0]);
+    await uploadTo(w, groups[g], groups.length > 1 ? `Watch ${g + 1} of ${groups.length}. ` : '', true);
   }
   if (groups.length > 1) toast(`${made.length} watches added`);
 }
@@ -459,7 +513,7 @@ async function submitForm() {
   if (roamUrl && !/^(https?:|roam:)/i.test(roamUrl)) { toast('The Roam link should start with https://', true); return; }
   const old = S.watches.find((x) => x.id === f.id);
   S.busy = 'Saving'; render();
-  try { await patchWatch(old, { name: f.name.trim(), maker: f.maker.trim(), price: f.price.trim(), roamUrl }); S.form = null; S.busy = ''; render(); toast('Watch updated'); }
+  try { await patchWatch(old, { name: f.name.trim(), maker: f.maker.trim(), price: f.price.trim(), tags: COLLECTIONS.filter((c) => f.tags.includes(c)), roamUrl }); S.form = null; S.busy = ''; render(); toast('Watch updated'); }
   catch (e) { console.error(e); S.busy = ''; render(); toast('Save failed: ' + errText(e), true); }
 }
 async function act(a, t) {
@@ -468,31 +522,30 @@ async function act(a, t) {
   switch (a) {
     case 'signin': try { await api.signIn(); } catch (e) { toast('Sign-in failed: ' + errText(e), true); } break;
     case 'signout': S.menu = false; await api.signOut(); break;
-    case 'menu': S.menu = true; render(); { const q = $('#q'); if (q) q.focus(); } break;
+    case 'menu': S.menu = true; S.searchOpen = !!S.q; render(); break;
+    case 'search-open': S.searchOpen = true; render(); { const q = $('#q'); if (q) q.focus(); } break;
     case 'menu-close': S.menu = false; render(); break;
     case 'clear-q': S.q = ''; render(); break;
-    case 'filter': S.filter = t.dataset.v; render(); break;
-    case 'new': case 'addimg': $('#file').click(); break;
+    case 'filter': S.filter = t.dataset.v; S.menu = false; render(); break;
+    case 'new': case 'addimg': S.sheet = ''; $('#file').click(); render(); break;
+    case 'sheet-watch': S.sheet = 'watch'; render(); break;
+    case 'sheet-viewer': S.sheet = 'viewer'; render(); break;
+    case 'sheet-close': S.sheet = ''; render(); break;
+    case 'form-tag': { syncForm(); const v = t.dataset.v, i = S.form.tags.indexOf(v); if (i < 0) S.form.tags.push(v); else S.form.tags.splice(i, 1); render(); break; }
     case 'quick-close': S.quick = null; render(); break;
     case 'quick-one': createFromPhotos([S.quick.files.map((p) => p.file)]); break;
     case 'quick-each': createFromPhotos(S.quick.files.map((p) => [p.file])); break;
-    case 'edit': if (w) openForm(w); break;
+    case 'edit': S.sheet = ''; if (w) openForm(w); break;
     case 'form-close': S.form = null; render(); break;
-    case 'toggle-tag': {
-      const v = t.dataset.v; const on = (w.tags || []).includes(v);
-      const tags = COLLECTIONS.filter((c) => (c === v ? !on : (w.tags || []).includes(c)));
-      try { await patchWatch(w, { tags }); render(); } catch (e) { toast('Save failed: ' + errText(e), true); }
-      break;
-    }
     case 'hero': S.heroId = t.dataset.id; render(); break;
     case 'view': S.viewer = t.dataset.id; render(); break;
-    case 'view-close': S.viewer = null; render(); break;
+    case 'view-close': S.viewer = null; S.sheet = ''; render(); break;
     case 'view-step': { const imgs = imagesOf(w.id); const k = imgs.findIndex((i) => i.id === S.viewer); S.viewer = imgs[(k + +t.dataset.d + imgs.length) % imgs.length].id; S.heroId = S.viewer; render(); break; }
-    case 'cover': try { await patchWatch(w, { coverId: S.viewer }); render(); toast('Cover set'); } catch (e) { toast('Save failed: ' + errText(e), true); } break;
+    case 'cover': S.sheet = ''; try { await patchWatch(w, { coverId: S.viewer }); render(); toast('Cover set'); } catch (e) { toast('Save failed: ' + errText(e), true); } break;
     case 'del-img': {
       if (S.armed !== 'img') { S.armed = 'img'; render(); break; }
       S.armed = ''; const im = S.images.find((i) => i.id === S.viewer);
-      try { await api.deleteImage(im); S.images.splice(S.images.indexOf(im), 1); S.viewer = null; S.heroId = ''; render(); toast('Image deleted'); } catch (e) { render(); toast('Delete failed: ' + errText(e), true); }
+      S.sheet = ''; try { await api.deleteImage(im); S.images.splice(S.images.indexOf(im), 1); S.viewer = null; S.heroId = ''; render(); toast('Image deleted'); } catch (e) { render(); toast('Delete failed: ' + errText(e), true); }
       break;
     }
     case 'del-watch': {
@@ -507,8 +560,8 @@ async function act(a, t) {
 // ---------- events ----------
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-act]'); if (!t) return;
-  const bg = { 'form-bg': 'form', 'quick-bg': 'quick', 'menu-bg': 'menu' }[t.dataset.act];
-  if (bg) { if (e.target === t) { S[bg] = bg === 'menu' ? false : null; render(); } return; }
+  const bg = { 'form-bg': 'form', 'quick-bg': 'quick', 'menu-bg': 'menu', 'sheet-bg': 'sheet' }[t.dataset.act];
+  if (bg) { if (e.target === t) { S[bg] = bg === 'menu' ? false : bg === 'sheet' ? '' : null; S.armed = ''; render(); } return; }
   act(t.dataset.act, t);
 });
 document.addEventListener('submit', (e) => { if (e.target.id === 'form') { e.preventDefault(); submitForm(); } });
@@ -519,8 +572,8 @@ document.addEventListener('paste', (e) => { const files = e.clipboardData && e.c
 document.addEventListener('dragover', (e) => { if (S.user && !S.form) e.preventDefault(); });
 document.addEventListener('drop', (e) => { if (e.dataTransfer && e.dataTransfer.files.length) { e.preventDefault(); stageFiles(e.dataTransfer.files); } });
 document.addEventListener('keydown', (e) => {
-  if (S.viewer) { if (e.key === 'Escape') act('view-close'); if (e.key === 'ArrowLeft') act('view-step', { dataset: { d: -1 } }); if (e.key === 'ArrowRight') act('view-step', { dataset: { d: 1 } }); }
-  else if (e.key === 'Escape' && (S.form || S.quick || S.menu)) { S.form = null; S.quick = null; S.menu = false; render(); }
+  if (S.viewer && !S.sheet) { if (e.key === 'Escape') act('view-close'); if (e.key === 'ArrowLeft') act('view-step', { dataset: { d: -1 } }); if (e.key === 'ArrowRight') act('view-step', { dataset: { d: 1 } }); }
+  else if (e.key === 'Escape' && (S.form || S.quick || S.menu || S.sheet)) { S.form = null; S.quick = null; S.menu = false; S.sheet = ''; render(); }
 });
 let touchX = null;
 document.addEventListener('touchstart', (e) => { touchX = S.viewer && e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
@@ -533,7 +586,7 @@ document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState !== 'visible' || !S.user || S.busy || S.form || S.quick) return;
   try { await reload(); render(); } catch (e) { console.warn(e); }
 });
-window.addEventListener('hashchange', () => { S.heroId = ''; S.viewer = null; S.form = null; S.armed = ''; S.menu = false; render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { S.heroId = ''; S.viewer = null; S.form = null; S.armed = ''; S.menu = false; S.sheet = ''; render(); window.scrollTo(0, 0); });
 
 // ---------- start ----------
 (async () => {
