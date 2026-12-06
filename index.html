@@ -60,9 +60,8 @@ a{color:inherit;text-decoration:none}
 .empty{padding:56px 0;text-align:center;color:var(--muted);font-size:.9rem;line-height:1.6}
 
 /* watch page */
-.hero{display:flex;justify-content:center;width:100%;padding:0;border:none;background:none;margin:0 0 20px}
-.hero img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:12px}
-.hero.none{position:relative;aspect-ratio:4/3;border:1px solid var(--border);border-radius:12px;background:var(--surface2)}
+.hero{position:relative;display:block;width:100%;max-width:520px;aspect-ratio:1;margin:0 auto 20px;padding:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface2)}
+.hero img{display:block;width:100%;height:100%;object-fit:cover}
 .wtitle{margin-bottom:28px}
 .wtitle h1{font-size:1.7rem;line-height:36px;font-weight:400;color:var(--face);text-shadow:0 1px 0 #7b808d,0 2px 4px rgba(0,0,0,.75);overflow-wrap:anywhere}
 .wtitle h1.untitled{color:var(--muted);text-shadow:none}
@@ -78,7 +77,6 @@ img.fit{position:absolute;max-width:none;object-fit:fill}
 .label{font-size:.68rem;line-height:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
 .thumb{position:relative;aspect-ratio:1;padding:0;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--surface)}
-.thumb.on{border-color:var(--silver)}
 .thumb .n{position:absolute;left:8px;bottom:6px;font-size:.875rem;line-height:18px;font-weight:700;font-variant-numeric:lining-nums;color:var(--face);text-shadow:var(--raised)}
 .thumb .cover-dot{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--metal)}
 
@@ -126,6 +124,15 @@ img.fit{position:absolute;max-width:none;object-fit:fill}
 .pending div{position:relative;width:64px;height:64px;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
 .pending img{width:100%;height:100%;object-fit:cover}
 .pending button{position:absolute;top:0;right:0;width:24px;height:24px;border:none;background:rgba(8,11,22,.8);color:#fff;font-size:.8rem;line-height:1}
+
+/* adjust framing */
+.adjust{position:fixed;inset:0;z-index:260;background:#04060c;display:flex;flex-direction:column;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.adjust-top{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.adjust-top h2{font-size:1rem;font-weight:400;color:var(--face)}
+.adjust p{font-size:.8rem;color:var(--muted);margin:12px 0;text-align:center}
+#adj-stage{position:relative;width:min(100%,56vh,520px);aspect-ratio:1;border-radius:16px;overflow:hidden;border:1px solid var(--silver2);background:var(--surface2);touch-action:none;cursor:grab}
+#adj-stage img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+#adj-zoom{width:min(100%,360px);height:44px;accent-color:#c3c7d0}
 
 /* viewer */
 .viewer{position:fixed;inset:0;z-index:200;background:#04060c;display:flex;flex-direction:column}
@@ -304,21 +311,28 @@ function demoBackend() {
 }
 
 // ---------- state ----------
-const S = { ready: false, user: null, watches: [], images: [], filter: 'All', q: '', heroId: '', form: null, viewer: null, busy: '', armed: '', menu: false, searchOpen: false, sheet: '', quick: null, readOff: false };
+const S = { ready: false, user: null, watches: [], images: [], filter: 'All', q: '', form: null, viewer: null, busy: '', armed: '', menu: false, searchOpen: false, sheet: '', quick: null, adjust: null, readOff: false };
 const nameOf = (w) => (w.name || '').trim() || 'Untitled watch';
 const small = (im) => ((im.thumbMax || 0) >= 900 ? im.thumbUrl : im.displayUrl);
-// A square tile. When the app knows where the watch sits in the photo (im.focus, fractions of the image),
-// it zooms and centres so the watch fills about three quarters of the tile. Otherwise it centre-crops.
-function tile(im, alt) {
-  const f = im.focus, W = im.w, H = im.h;
-  if (!f || !W || !H) return `<img src="${esc(small(im))}" alt="${esc(alt)}" loading="lazy">`;
+// Where to put a photo inside a square so the watch fills about three quarters of it.
+// focus is the watch's box as fractions of the photo. Sizes returned are in squares (1 = the square's side).
+const FILL = 0.76, MAX_ZOOM = 3;
+function frame(focus, W, H) {
   const cover = 1 / Math.min(W, H);
-  const s = Math.min(Math.max(0.76 / Math.max(f.w * W, f.h * H), cover), cover * 3);
+  const s = Math.min(Math.max(FILL / Math.max(focus.w * W, focus.h * H), cover), cover * MAX_ZOOM);
   const w = W * s, h = H * s;
-  const left = Math.min(0, Math.max(1 - w, 0.5 - (f.x + f.w / 2) * w)), top = Math.min(0, Math.max(1 - h, 0.5 - (f.y + f.h / 2) * h));
-  const pct = (n) => (n * 100).toFixed(2) + '%';
-  return `<img class="fit" src="${esc(s / cover > 1.5 ? im.displayUrl : small(im))}" alt="${esc(alt)}" loading="lazy" style="width:${pct(w)};height:${pct(h)};left:${pct(left)};top:${pct(top)}">`;
+  const left = Math.min(0, Math.max(1 - w, 0.5 - (focus.x + focus.w / 2) * w)), top = Math.min(0, Math.max(1 - h, 0.5 - (focus.y + focus.h / 2) * h));
+  return { w, h, left, top, zoom: s / cover };
 }
+const pct = (n) => (n * 100).toFixed(2) + '%';
+const frameStyle = (f) => `width:${pct(f.w)};height:${pct(f.h)};left:${pct(f.left)};top:${pct(f.top)}`;
+// A square picture of the watch. With no focus yet it centre-crops.
+function tile(im, alt, big = false) {
+  if (!im.focus || !im.w || !im.h) return `<img src="${esc(big ? im.displayUrl : small(im))}" alt="${esc(alt)}" loading="lazy">`;
+  const f = frame(im.focus, im.w, im.h);
+  return `<img class="fit" src="${esc(big || f.zoom > 1.5 ? im.displayUrl : small(im))}" alt="${esc(alt)}" loading="lazy" style="${frameStyle(f)}">`;
+}
+
 let api;
 const route = () => { const m = /^#\/w\/(.+)$/.exec(location.hash); return m ? { view: 'watch', id: m[1] } : { view: 'wall' }; };
 const imagesOf = (wid) => S.images.filter((i) => i.watchId === wid).sort((a, b) => a.order - b.order);
@@ -353,17 +367,17 @@ ${list.length ? `<div class="grid">${cards}</div>` : `<div class="empty">${nW ? 
 }
 function watchHtml(w) {
   const imgs = imagesOf(w.id);
-  const hero = imgs.find((i) => i.id === S.heroId) || coverOf(w);
   const cov = coverOf(w);
-  const thumbs = imgs.map((im, k) => `<button class="thumb${hero && im.id === hero.id ? ' on' : ''}" data-act="hero" data-id="${esc(im.id)}" aria-label="Show image ${k + 1}">${tile(im, '')}<span class="n" aria-hidden="true">${k + 1}</span>${cov && cov.id === im.id ? '<span class="cover-dot" title="Cover"></span>' : ''}</button>`).join('');
+  const others = imgs.filter((im) => !cov || im.id !== cov.id);
+  const thumbs = others.map((im) => `<button class="thumb" data-act="view" data-id="${esc(im.id)}" aria-label="Open photo full screen">${tile(im, '')}</button>`).join('');
   const sub = [w.maker, w.price].filter(Boolean).join(' · ');
   const cats = COLLECTIONS.filter((c) => (w.tags || []).includes(c));
   return `<div class="wrap" data-drop="watch">
 ${headHtml(`<a class="link-btn" href="#/">${icon(I.back, 18)}Back</a>`, '', `<button class="icon-btn end" data-act="sheet-watch" aria-label="Watch menu">${icon(I.more, 22)}</button>`)}
 ${S.busy ? `<div class="status" role="status">${esc(S.busy)}</div>` : ''}
-${hero ? `<button class="hero" data-act="view" data-id="${esc(hero.id)}" aria-label="Open image full screen"><img src="${esc(hero.displayUrl)}" alt="${esc(nameOf(w))}"></button>` : '<div class="hero none"><span class="noimg">No image</span></div>'}
+${cov ? `<button class="hero" data-act="view" data-id="${esc(cov.id)}" aria-label="Open photo full screen">${tile(cov, nameOf(w), true)}</button>` : '<div class="hero"><span class="noimg">No image</span></div>'}
 <div class="wtitle"><h1${w.name ? '' : ' class="untitled"'}>${esc(nameOf(w))}</h1>${sub ? `<div class="maker">${esc(sub)}</div>` : ''}${cats.length ? `<div class="cats">${cats.join(' · ')}</div>` : ''}${w.roamUrl ? `<a class="roam" href="${esc(w.roamUrl)}" target="_blank" rel="noopener">Open in Roam${icon(I.out, 16)}</a>` : ''}</div>
-${imgs.length > 1 ? `<h2 class="label">Images</h2><div class="thumbs">${thumbs}</div>` : ''}
+${others.length ? `<h2 class="label">More photos</h2><div class="thumbs">${thumbs}</div>` : ''}
 </div>`;
 }
 function formHtml() {
@@ -418,9 +432,30 @@ function sheetHtml(w) {
   } else {
     const im = S.images.find((i) => i.id === S.viewer); if (!im) return '';
     const isCover = coverOf(w) && coverOf(w).id === im.id;
-    rows = `${isCover ? '<div class="menu-row on">This is the cover<span class="tick" aria-hidden="true"></span></div>' : '<button class="menu-row" data-act="cover">Make it the cover</button>'}<a class="menu-row" href="${esc(im.origUrl)}" target="_blank" rel="noopener" data-act="sheet-close">Open original</a><button class="menu-row danger" data-act="del-img">${S.armed === 'img' ? 'Tap again to delete' : 'Delete image'}</button>`;
+    rows = `${isCover ? '<div class="menu-row on">This is the cover<span class="tick" aria-hidden="true"></span></div>' : '<button class="menu-row" data-act="cover">Make it the cover</button>'}${im.w && im.h ? '<button class="menu-row" data-act="adjust">Adjust framing</button>' : ''}<a class="menu-row" href="${esc(im.origUrl)}" target="_blank" rel="noopener" data-act="sheet-close">Open original</a><button class="menu-row danger" data-act="del-img">${S.armed === 'img' ? 'Tap again to delete' : 'Delete image'}</button>`;
   }
   return `<div class="menu-bg top" data-act="sheet-bg"><div class="menu right" role="dialog" aria-label="Menu">${rows}</div></div>`;
+}
+// Drag to move, slide to zoom. What the square shows here is what tiles and the main picture will show.
+function adjustHtml() {
+  const a = S.adjust, im = S.images.find((i) => i.id === a.id); if (!im) return '';
+  return `<div class="adjust" role="dialog" aria-label="Adjust framing">
+<div class="adjust-top"><button class="link-btn" data-act="adjust-cancel">Cancel</button><h2>Adjust framing</h2><button class="link-btn silver" data-act="adjust-save">Save</button></div>
+<div id="adj-stage"><img class="fit" src="${esc(im.displayUrl)}" alt="" style="${frameStyle(frame(adjFocus(a, im), im.w, im.h))}"></div>
+<p>Drag to move. Slide to zoom.</p>
+<input id="adj-zoom" type="range" min="1" max="${MAX_ZOOM}" step="0.01" value="${a.zoom}" aria-label="Zoom">
+</div>`;
+}
+// The adjust screen keeps a centre and a zoom. This turns them into the same kind of box the reader returns.
+function adjFocus(a, im) {
+  const s = a.zoom / Math.min(im.w, im.h), fw = FILL / (s * im.w), fh = FILL / (s * im.h);
+  return { x: a.cx - fw / 2, y: a.cy - fh / 2, w: fw, h: fh };
+}
+function adjApply() {
+  const a = S.adjust, im = a && S.images.find((i) => i.id === a.id), el = $('#adj-stage img'); if (!im || !el) return;
+  const s = a.zoom / Math.min(im.w, im.h), w = im.w * s, h = im.h * s;
+  a.cx = Math.min(1 - 0.5 / w, Math.max(0.5 / w, a.cx)); a.cy = Math.min(1 - 0.5 / h, Math.max(0.5 / h, a.cy));
+  el.setAttribute('style', frameStyle(frame(adjFocus(a, im), im.w, im.h)));
 }
 function render() {
   const el = $('#app'); const r = route();
@@ -432,7 +467,7 @@ function render() {
   const w = r.view === 'watch' ? S.watches.find((x) => x.id === r.id) : null;
   if (r.view === 'watch' && !w) { location.hash = '#/'; return; }
   const keepFocus = document.activeElement && document.activeElement.id === 'q';
-  el.innerHTML = (w ? watchHtml(w) : wallHtml()) + (S.form ? formHtml() : '') + (S.quick ? quickHtml() : '') + (S.menu && !w ? menuHtml() : '') + (w && S.viewer ? viewerHtml(w) : '') + (w && S.sheet ? sheetHtml(w) : '');
+  el.innerHTML = (w ? watchHtml(w) : wallHtml()) + (S.form ? formHtml() : '') + (S.quick ? quickHtml() : '') + (S.menu && !w ? menuHtml() : '') + (w && S.viewer ? viewerHtml(w) : '') + (w && S.sheet ? sheetHtml(w) : '') + (w && S.adjust ? adjustHtml() : '');
   if (keepFocus && $('#q')) { const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
 }
 
@@ -537,15 +572,26 @@ async function act(a, t) {
     case 'quick-each': createFromPhotos(S.quick.files.map((p) => [p.file])); break;
     case 'edit': S.sheet = ''; if (w) openForm(w); break;
     case 'form-close': S.form = null; render(); break;
-    case 'hero': S.heroId = t.dataset.id; render(); break;
     case 'view': S.viewer = t.dataset.id; render(); break;
     case 'view-close': S.viewer = null; S.sheet = ''; render(); break;
-    case 'view-step': { const imgs = imagesOf(w.id); const k = imgs.findIndex((i) => i.id === S.viewer); S.viewer = imgs[(k + +t.dataset.d + imgs.length) % imgs.length].id; S.heroId = S.viewer; render(); break; }
+    case 'adjust': {
+      const im = S.images.find((i) => i.id === S.viewer); S.sheet = ''; if (!im) break;
+      const f = im.focus ? frame(im.focus, im.w, im.h) : null;
+      S.adjust = { id: im.id, zoom: f ? f.zoom : 1, cx: im.focus ? im.focus.x + im.focus.w / 2 : 0.5, cy: im.focus ? im.focus.y + im.focus.h / 2 : 0.5 };
+      render(); adjApply(); break;
+    }
+    case 'adjust-cancel': S.adjust = null; render(); break;
+    case 'adjust-save': {
+      const im = S.images.find((i) => i.id === S.adjust.id);
+      try { im.focus = adjFocus(S.adjust, im); await api.saveImage(im); S.adjust = null; render(); toast('Framing saved'); } catch (e) { toast('Save failed: ' + errText(e), true); }
+      break;
+    }
+    case 'view-step': { const imgs = imagesOf(w.id); const k = imgs.findIndex((i) => i.id === S.viewer); S.viewer = imgs[(k + +t.dataset.d + imgs.length) % imgs.length].id; render(); break; }
     case 'cover': S.sheet = ''; try { await patchWatch(w, { coverId: S.viewer }); render(); toast('Cover set'); } catch (e) { toast('Save failed: ' + errText(e), true); } break;
     case 'del-img': {
       if (S.armed !== 'img') { S.armed = 'img'; render(); break; }
       S.armed = ''; const im = S.images.find((i) => i.id === S.viewer);
-      S.sheet = ''; try { await api.deleteImage(im); S.images.splice(S.images.indexOf(im), 1); S.viewer = null; S.heroId = ''; render(); toast('Image deleted'); } catch (e) { render(); toast('Delete failed: ' + errText(e), true); }
+      S.sheet = ''; try { await api.deleteImage(im); S.images.splice(S.images.indexOf(im), 1); S.viewer = null; render(); toast('Image deleted'); } catch (e) { render(); toast('Delete failed: ' + errText(e), true); }
       break;
     }
     case 'del-watch': {
@@ -565,18 +611,33 @@ document.addEventListener('click', (e) => {
   act(t.dataset.act, t);
 });
 document.addEventListener('submit', (e) => { if (e.target.id === 'form') { e.preventDefault(); submitForm(); } });
-document.addEventListener('input', (e) => { if (e.target.id === 'q') { S.q = e.target.value; render(); } });
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'q') { S.q = e.target.value; render(); }
+  if (e.target.id === 'adj-zoom' && S.adjust) { S.adjust.zoom = +e.target.value; adjApply(); }
+});
+// Dragging the picture on the adjust screen.
+let drag = null;
+document.addEventListener('pointerdown', (e) => { const st = e.target.closest && e.target.closest('#adj-stage'); if (st && S.adjust) { drag = { x: e.clientX, y: e.clientY, side: st.getBoundingClientRect().width }; st.setPointerCapture(e.pointerId); } });
+document.addEventListener('pointermove', (e) => {
+  if (!drag || !S.adjust) return; const im = S.images.find((i) => i.id === S.adjust.id); if (!im) return;
+  const s = S.adjust.zoom / Math.min(im.w, im.h);
+  S.adjust.cx -= (e.clientX - drag.x) / drag.side / (im.w * s); S.adjust.cy -= (e.clientY - drag.y) / drag.side / (im.h * s);
+  drag.x = e.clientX; drag.y = e.clientY; adjApply();
+});
+document.addEventListener('pointerup', () => { drag = null; });
+document.addEventListener('pointercancel', () => { drag = null; });
 document.addEventListener('search', (e) => { if (e.target.id === 'q') { S.menu = false; render(); } }, true);
 $('#file').addEventListener('change', (e) => { stageFiles(e.target.files); e.target.value = ''; });
 document.addEventListener('paste', (e) => { const files = e.clipboardData && e.clipboardData.files; if (files && files.length && !S.form) { e.preventDefault(); stageFiles(files); } });
 document.addEventListener('dragover', (e) => { if (S.user && !S.form) e.preventDefault(); });
 document.addEventListener('drop', (e) => { if (e.dataTransfer && e.dataTransfer.files.length) { e.preventDefault(); stageFiles(e.dataTransfer.files); } });
 document.addEventListener('keydown', (e) => {
-  if (S.viewer && !S.sheet) { if (e.key === 'Escape') act('view-close'); if (e.key === 'ArrowLeft') act('view-step', { dataset: { d: -1 } }); if (e.key === 'ArrowRight') act('view-step', { dataset: { d: 1 } }); }
+  if (S.adjust) { if (e.key === 'Escape') act('adjust-cancel'); }
+  else if (S.viewer && !S.sheet) { if (e.key === 'Escape') act('view-close'); if (e.key === 'ArrowLeft') act('view-step', { dataset: { d: -1 } }); if (e.key === 'ArrowRight') act('view-step', { dataset: { d: 1 } }); }
   else if (e.key === 'Escape' && (S.form || S.quick || S.menu || S.sheet)) { S.form = null; S.quick = null; S.menu = false; S.sheet = ''; render(); }
 });
 let touchX = null;
-document.addEventListener('touchstart', (e) => { touchX = S.viewer && e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+document.addEventListener('touchstart', (e) => { touchX = S.viewer && !S.adjust && !S.sheet && e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
 document.addEventListener('touchend', (e) => {
   if (touchX === null || !S.viewer) return; const dx = e.changedTouches[0].clientX - touchX; touchX = null;
   const w = currentWatch(); if (w && Math.abs(dx) > 60 && imagesOf(w.id).length > 1) act('view-step', { dataset: { d: dx < 0 ? 1 : -1 } });
@@ -586,7 +647,7 @@ document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState !== 'visible' || !S.user || S.busy || S.form || S.quick) return;
   try { await reload(); render(); } catch (e) { console.warn(e); }
 });
-window.addEventListener('hashchange', () => { S.heroId = ''; S.viewer = null; S.form = null; S.armed = ''; S.menu = false; S.sheet = ''; render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { S.adjust = null; S.viewer = null; S.form = null; S.armed = ''; S.menu = false; S.sheet = ''; render(); window.scrollTo(0, 0); });
 
 // ---------- start ----------
 (async () => {
