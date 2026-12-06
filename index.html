@@ -7,6 +7,9 @@
 <meta name="theme-color" content="#080b16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firebasestorage.googleapis.com">
+<link rel="preconnect" href="https://firestore.googleapis.com">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -33,7 +36,7 @@ a{color:inherit;text-decoration:none}
 .head-row{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:8px}
 .head-side{flex:1;display:flex;align-items:center;min-width:44px}
 .head-side.right{justify-content:flex-end}
-.title-img{display:block;width:172px;height:35px;max-width:100%}
+.title-img{display:block;width:232px;height:auto;aspect-ratio:201/48;max-width:100%}
 .icon-btn.end{margin-left:0;margin-right:-10px}
 .icon-btn{width:44px;height:44px;margin-left:-10px;padding:0;border:none;background:none;color:var(--silver);display:flex;align-items:center;justify-content:center}
 .status{font-size:.8rem;line-height:20px;color:var(--silver);margin-bottom:12px}
@@ -60,6 +63,7 @@ a{color:inherit;text-decoration:none}
 /* watch page */
 .hero{position:relative;display:block;width:100%;max-width:520px;aspect-ratio:1;margin:0 auto 20px;padding:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface2)}
 .hero img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap.page{touch-action:pan-y}.wrap.page.settle{transition:transform .18s ease-out,opacity .18s ease-out}
 .wtitle{margin-bottom:28px}
 .wtitle h1{font-size:1.55rem;line-height:32px;font-weight:500;color:var(--face);text-shadow:0 1px 0 #7b808d,0 2px 4px rgba(0,0,0,.75);overflow-wrap:anywhere}
 .wtitle h1.untitled{color:var(--muted);text-shadow:none}
@@ -82,7 +86,7 @@ img.fit{position:absolute;max-width:none;object-fit:fill}
 /* sign-in */
 .signin{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:40px 24px calc(28px + env(safe-area-inset-bottom))}
 .signin h1{flex:1;display:flex;align-items:center}
-.signin h1 img{width:293px;height:60px;max-width:100%}
+.signin h1 img{width:330px;height:auto;aspect-ratio:201/48;max-width:100%}
 .signin .link-btn{text-decoration:underline;font-size:.85rem}
 
 /* menu */
@@ -158,7 +162,7 @@ img.fit{position:absolute;max-width:none;object-fit:fill}
 import { firebaseConfig, ALLOWED_EMAIL } from './firebase-config.js';
 
 const DEMO = !firebaseConfig || !firebaseConfig.apiKey;
-const COLLECTIONS = ['Built', 'Purchased', 'Inspiration', 'Favorite'];
+const COLLECTIONS = ['Built', 'Purchased', 'Considering', 'Inspiration', 'Favorite'];
 const FB = 'https://www.gstatic.com/firebasejs/11.6.0/';
 const DISPLAY_MAX = 2048, THUMB_MAX = 900, READ_MAX = 1024;
 const FN = DEMO ? '' : `https://us-central1-${firebaseConfig.projectId}.cloudfunctions.net/`;
@@ -293,8 +297,8 @@ function demoBackend() {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#131833"/><rect x="74" width="52" height="200" fill="${strap}"/><circle cx="100" cy="100" r="64" fill="#c5c8ce"/><circle cx="100" cy="100" r="56" fill="${c}"/><circle cx="100" cy="100" r="46" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="2 22.086" stroke-dashoffset="1"/><path d="M100 100L80 82M100 100L128 76" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>`);
   const watches = [], images = []; let t = Date.now() - 10000;
   const add = (name, maker, tags, color, strap, n) => {
-    const w = { id: uid(), name, maker, price: tags.includes('Purchased') ? '$1,200' : '', tags, roamUrl: tags.includes('Inspiration') ? '' : 'https://roamresearch.com/', coverId: '', createdAt: t, updatedAt: t }; t += 1000;
-    for (let k = 0; k < n; k++) { const u = dial(color, strap); images.push({ id: uid(), watchId: w.id, origUrl: u, displayUrl: u, thumbUrl: u, thumbMax: THUMB_MAX, w: 200, h: 200, order: t + k, createdAt: t + k, source: 'own' }); }
+    const w = { id: 'demo-w' + watches.length, name, maker, price: tags.includes('Purchased') ? '$1,200' : '', tags, roamUrl: tags.includes('Inspiration') ? '' : 'https://roamresearch.com/', coverId: '', createdAt: t, updatedAt: t }; t += 1000;
+    for (let k = 0; k < n; k++) { const u = dial(color, strap); images.push({ id: 'demo-i' + images.length, watchId: w.id, origUrl: u, displayUrl: u, thumbUrl: u, thumbMax: THUMB_MAX, w: 200, h: 200, order: t + k, createdAt: t + k, source: 'own' }); }
     watches.push(w);
   };
   add('Sample build', 'Own build', ['Built', 'Favorite'], '#1e4fa0', '#7d8087', 4);
@@ -302,7 +306,7 @@ function demoBackend() {
   add('Sample inspiration', 'Maker name', ['Inspiration'], '#5e6f66', '#3b3d40', 1);
   add('No images yet', '', ['Built'], '', '', 0);
   return {
-    start: (onUser) => onUser({ name: 'Demo' }),
+    start: (onUser) => { const slow = +(/[?&]slow=(\d+)/.exec(location.search) || [])[1] || 0; if (slow) setTimeout(() => onUser({ name: 'Demo' }), slow); else onUser({ name: 'Demo' }); },
     signIn: async () => {}, signOut: async () => {},
     load: async () => ({ watches: [...watches], images: [...images] }),
     saveWatch: async (w) => { const i = watches.findIndex((x) => x.id === w.id); if (i < 0) watches.push(w); else watches[i] = w; },
@@ -326,7 +330,7 @@ function demoBackend() {
 }
 
 // ---------- state ----------
-const S = { ready: false, user: null, watches: [], images: [], filter: 'All', q: '', form: null, viewer: null, busy: '', armed: '', menu: false, searchOpen: false, sheet: '', quick: null, adjust: null, add: false, link: null, framing: false, frameOff: false };
+const S = { ready: false, user: null, watches: [], images: [], filter: 'All', q: '', form: null, viewer: null, busy: '', armed: '', menu: false, searchOpen: false, sheet: '', quick: null, adjust: null, add: false, link: null, framing: false, frameOff: false, live: false };
 const nameOf = (w) => (w.name || '').trim() || 'Untitled watch';
 const small = (im) => ((im.thumbMax || 0) >= 900 ? im.thumbUrl : im.displayUrl);
 // Where to put a photo inside a square so the watch fills about three quarters of it.
@@ -342,13 +346,39 @@ function frame(focus, W, H) {
 const pct = (n) => (n * 100).toFixed(2) + '%';
 const frameStyle = (f) => `width:${pct(f.w)};height:${pct(f.h)};left:${pct(f.left)};top:${pct(f.top)}`;
 // A square picture of the watch. With no focus yet it centre-crops.
+// Wall cards and small tiles always load the small file. The main picture on a watch page (big) starts with the
+// small file, which the wall has usually loaded already, and sharpen() swaps in the large one once it has arrived.
 function tile(im, alt, big = false) {
-  if (!im.focus || !im.w || !im.h) return `<img src="${esc(big ? im.displayUrl : small(im))}" alt="${esc(alt)}" loading="lazy">`;
-  const f = frame(im.focus, im.w, im.h);
-  return `<img class="fit" src="${esc(big || f.zoom > 1.5 ? im.displayUrl : small(im))}" alt="${esc(alt)}" loading="lazy" style="${frameStyle(f)}">`;
+  const framed = im.focus && im.w && im.h, lowSrc = small(im);
+  const attrs = `src="${esc(lowSrc)}" alt="${esc(alt)}" decoding="async" data-im="${esc(im.id)}"` + (big ? ` data-big="1"${im.displayUrl && im.displayUrl !== lowSrc ? ` data-full="${esc(im.displayUrl)}"` : ''}` : ' loading="lazy"');
+  return framed ? `<img class="fit" ${attrs} style="${frameStyle(frame(im.focus, im.w, im.h))}">` : `<img ${attrs}>`;
+}
+function sharpen() {
+  document.querySelectorAll('img[data-full]').forEach((el) => {
+    const full = el.dataset.full; el.removeAttribute('data-full');
+    const pre = new Image(); pre.onload = () => { if (el.isConnected) el.src = full; }; pre.src = full;
+  });
+}
+// Redraws one photo's tiles in place, so framing a photo does not rebuild the whole screen.
+function refreshImage(im) {
+  document.querySelectorAll('img[data-im]').forEach((el) => { if (el.dataset.im === im.id && !el.closest('.viewer, .adjust')) el.outerHTML = tile(im, el.alt, el.dataset.big === '1'); });
+  sharpen();
 }
 
 let api;
+// The catalog as last seen is kept on this device, so the wall can appear before the connection is up.
+const SNAP_KEY = 'watch-collector-last', SNAP_ON = !DEMO || /[?&]snap/.test(location.search);
+function readSnap() { if (!SNAP_ON) return null; try { const d = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null'); return d && Array.isArray(d.watches) && Array.isArray(d.images) ? d : null; } catch (e) { return null; } }
+function dropSnap() { try { localStorage.removeItem(SNAP_KEY); } catch (e) { /* storage unavailable */ } }
+let snapTimer = 0;
+function saveSnapSoon() {
+  if (!SNAP_ON || !S.live || !S.user) return;
+  clearTimeout(snapTimer);
+  snapTimer = setTimeout(() => { try { localStorage.setItem(SNAP_KEY, JSON.stringify({ name: S.user.name, watches: S.watches, images: S.images.filter((i) => !String(i.displayUrl).startsWith('blob:')) })); } catch (e) { /* full or unavailable */ } }, 400);
+}
+// Until the connection is up, anything that needs it waits for it instead of failing.
+let goLive; const whenLive = new Promise((res) => { goLive = res; });
+const waitingApi = new Proxy({}, { get: (_, k) => async (...args) => (await whenLive)[k](...args) });
 const route = () => { const m = /^#\/w\/(.+)$/.exec(location.hash); return m ? { view: 'watch', id: m[1] } : { view: 'wall' }; };
 const imagesOf = (wid) => S.images.filter((i) => i.watchId === wid).sort((a, b) => a.order - b.order);
 const coverOf = (w) => { const imgs = imagesOf(w.id); return imgs.find((i) => i.id === w.coverId) || imgs[0] || null; };
@@ -389,7 +419,7 @@ function watchHtml(w) {
   const sub = [w.maker, w.price].filter(Boolean).join(' · ');
   const cats = COLLECTIONS.filter((c) => (w.tags || []).includes(c));
   let src = ''; if (/^https?:\/\//i.test(w.sourceUrl || '')) { try { src = new URL(w.sourceUrl).hostname.replace(/^www\./, ''); } catch (e) { /* not an address */ } }
-  return `<div class="wrap" data-drop="watch">
+  return `<div class="wrap page" data-drop="watch">
 ${headHtml(`<a class="link-btn" href="#/">${icon(I.back, 18)}Back</a>`, '', `<button class="icon-btn end" data-act="sheet-watch" aria-label="Watch menu">${icon(I.more, 22)}</button>`)}
 ${S.busy ? `<div class="status" role="status">${esc(S.busy)}</div>` : ''}
 ${cov ? `<button class="hero" data-act="view" data-id="${esc(cov.id)}" aria-label="Open photo full screen">${tile(cov, nameOf(w), true)}</button>` : '<div class="hero"><span class="noimg">No image</span></div>'}
@@ -462,7 +492,7 @@ ${imgs.length > 1 ? `<button class="nav prev" data-act="view-step" data-d="-1" a
 function sheetHtml(w) {
   let rows = '';
   if (S.sheet === 'watch') {
-    rows = `<button class="menu-row" data-act="addimg">Add images</button><button class="menu-row" data-act="edit">Edit</button>`;
+    rows = `<button class="menu-row" data-act="addimg">Add images</button><button class="menu-row" data-act="edit">Edit</button><button class="menu-row danger" data-act="del-watch">${S.armed === 'watch' ? 'Tap again to delete' : 'Delete watch'}</button>`;
   } else {
     const im = S.images.find((i) => i.id === S.viewer); if (!im) return '';
     const isCover = coverOf(w) && coverOf(w).id === im.id;
@@ -503,6 +533,7 @@ function render() {
   const keepFocus = document.activeElement && document.activeElement.id === 'q';
   el.innerHTML = (w ? watchHtml(w) : wallHtml()) + (S.form ? formHtml() : '') + (S.quick ? quickHtml() : '') + (S.menu && !w ? menuHtml() : '') + (S.add && !w ? addHtml() : '') + (S.link ? linkHtml() : '') + (w && S.viewer ? viewerHtml(w) : '') + (w && S.sheet ? sheetHtml(w) : '') + (w && S.adjust ? adjustHtml() : '');
   if (keepFocus && $('#q')) { const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  sharpen(); saveSnapSoon();
 }
 
 // ---------- actions ----------
@@ -557,8 +588,8 @@ function applyBox(im, got) {
 async function fillDetails(w, got, announce) {
   const patch = {};
   for (const key of ['name', 'maker', 'price']) { const v = typeof got[key] === 'string' ? got[key].trim().slice(0, 120) : ''; if (v && !(w[key] || '').trim()) patch[key] = v; }
-  if (!Object.keys(patch).length) return;
-  try { await patchWatch(w, patch); if (announce) toast('Read from the image: ' + [patch.name, patch.maker, patch.price].filter(Boolean).join(', ')); } catch (e) { console.error(e); }
+  if (!Object.keys(patch).length) return false;
+  try { await patchWatch(w, patch); if (announce) toast('Read from the image: ' + [patch.name, patch.maker, patch.price].filter(Boolean).join(', ')); return true; } catch (e) { console.error(e); return false; }
 }
 // After new photos are saved. The first photo of a new watch also fills its details.
 async function readAll(w, pairs, fill) {
@@ -571,9 +602,9 @@ async function readAll(w, pairs, fill) {
       const cur = S.images.find((i) => i.id === img.id);
       if (got && cur) { if (!applyBox(cur, got)) cur.focusTried = true; try { await api.saveImage(cur); } catch (e) { console.error(e); } }
       const curW = S.watches.find((x) => x.id === w.id);
-      if (got && fill && k === 0 && curW) await fillDetails(curW, got, true);
+      const filled = got && fill && k === 0 && curW ? await fillDetails(curW, got, true) : false;
       reading.delete(img.id);
-      if (!formOpen()) render();
+      if (filled) { if (!formOpen()) render(); } else if (cur) refreshImage(cur);
     }
   } finally { pairs.forEach(([img]) => reading.delete(img.id)); }
 }
@@ -591,8 +622,9 @@ async function frameMissing() {
       if (!applyBox(cur, got)) cur.focusTried = true;
       try { await api.saveImage(cur); } catch (e) { console.error(e); }
       const w = S.watches.find((x) => x.id === cur.watchId), cov = w && coverOf(w);
-      if (w && cov && cov.id === cur.id) await fillDetails(w, got, false);
-      if (!formOpen()) render();
+      const filled = w && cov && cov.id === cur.id ? await fillDetails(w, got, false) : false;
+      if (filled) { if (!formOpen()) render(); } else refreshImage(cur);
+      saveSnapSoon();
     }
   } finally { S.framing = false; }
 }
@@ -636,7 +668,7 @@ async function act(a, t) {
   if (a !== 'del-watch' && a !== 'del-img') S.armed = '';
   switch (a) {
     case 'signin': try { await api.signIn(); } catch (e) { toast('Sign-in failed: ' + errText(e), true); } break;
-    case 'signout': S.menu = false; await api.signOut(); break;
+    case 'signout': S.menu = false; dropSnap(); await api.signOut(); break;
     case 'menu': S.menu = true; S.searchOpen = !!S.q; render(); break;
     case 'search-open': S.searchOpen = true; render(); { const q = $('#q'); if (q) q.focus(); } break;
     case 'menu-close': S.menu = false; render(); break;
@@ -692,9 +724,16 @@ async function act(a, t) {
       break;
     }
     case 'del-watch': {
+      // Works from the Edit sheet and from the watch page menu. The first tap arms it, the second deletes.
       if (S.armed !== 'watch') { syncForm(); S.armed = 'watch'; render(); break; }
-      S.armed = ''; const target = S.watches.find((x) => x.id === S.form.id); const imgs = imagesOf(target.id);
-      try { await api.deleteWatch(target, imgs); S.images = S.images.filter((i) => i.watchId !== target.id); S.watches.splice(S.watches.indexOf(target), 1); S.form = null; location.hash = '#/'; render(); toast('Watch deleted'); } catch (e) { render(); toast('Delete failed: ' + errText(e), true); }
+      S.armed = ''; const target = S.form ? S.watches.find((x) => x.id === S.form.id) : w; if (!target) break;
+      const imgs = imagesOf(target.id), label = nameOf(target);
+      S.form = null; S.sheet = ''; S.busy = `Deleting ${label}`; render();
+      try {
+        await api.deleteWatch(target, imgs);
+        S.images = S.images.filter((i) => i.watchId !== target.id); const k = S.watches.indexOf(target); if (k >= 0) S.watches.splice(k, 1);
+        S.busy = ''; location.hash = '#/'; render(); toast(`Deleted: ${label}`);
+      } catch (e) { S.busy = ''; render(); toast('Delete failed: ' + errText(e), true); }
       break;
     }
   }
@@ -750,18 +789,45 @@ document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState !== 'visible' || !S.user || S.busy || formOpen() || S.framing || reading.size) return;
   try { await reload(); render(); frameMissing(); } catch (e) { console.warn(e); }
 });
-window.addEventListener('hashchange', () => { S.adjust = null; S.viewer = null; S.form = null; S.armed = ''; S.menu = false; S.sheet = ''; S.add = false; S.link = null; render(); window.scrollTo(0, 0); });
+let wallY = 0;
+window.addEventListener('scroll', () => { if (route().view === 'wall') wallY = window.scrollY; }, { passive: true });
+window.addEventListener('hashchange', () => { S.adjust = null; S.viewer = null; S.form = null; S.armed = ''; S.menu = false; S.sheet = ''; S.add = false; S.link = null; const y = route().view === 'wall' ? wallY : 0; render(); window.scrollTo(0, y); });
+// Swipe right anywhere on a watch page to go back to the wall. The page follows the finger.
+let sw = null;
+const swipeOk = () => route().view === 'watch' && !S.viewer && !S.sheet && !S.adjust && !formOpen();
+document.addEventListener('touchstart', (e) => { sw = swipeOk() && e.touches.length === 1 && !e.target.closest('input, textarea') ? { x: e.touches[0].clientX, y: e.touches[0].clientY, on: false, dx: 0 } : null; }, { passive: true });
+document.addEventListener('touchmove', (e) => {
+  if (!sw) return; const dx = e.touches[0].clientX - sw.x, dy = e.touches[0].clientY - sw.y, page = $('.wrap.page');
+  if (!sw.on) { if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; } if (dx > 14 && dx > Math.abs(dy) * 1.5) sw.on = true; else return; }
+  sw.dx = Math.max(0, dx);
+  if (page) { page.classList.remove('settle'); page.style.transform = `translateX(${sw.dx}px)`; page.style.opacity = String(Math.max(0.35, 1 - sw.dx / 500)); }
+}, { passive: true });
+const swipeEnd = () => {
+  if (!sw) return; const go = sw.on && sw.dx > Math.min(110, window.innerWidth * 0.28), page = $('.wrap.page'); sw = null;
+  if (!page) return;
+  page.classList.add('settle');
+  if (go) { page.style.transform = 'translateX(100%)'; page.style.opacity = '0'; setTimeout(() => { if (route().view === 'watch') location.hash = '#/'; }, 140); }
+  else { page.style.transform = ''; page.style.opacity = ''; }
+};
+document.addEventListener('touchend', swipeEnd, { passive: true });
+document.addEventListener('touchcancel', swipeEnd, { passive: true });
 
 // ---------- start ----------
 (async () => {
+  const snap = readSnap();
+  if (snap) { S.watches = snap.watches; S.images = snap.images; S.user = { name: snap.name || '' }; S.ready = true; api = waitingApi; }
   render();
-  try { api = DEMO ? demoBackend() : await firebaseBackend(); }
+  let backend;
+  try { backend = DEMO ? demoBackend() : await firebaseBackend(); }
   catch (e) { console.error(e); S.ready = true; render(); toast('Could not start: ' + errText(e), true); return; }
-  api.start(async (user) => {
-    S.user = user; S.ready = true;
-    if (user) { try { await reload(); } catch (e) { console.error(e); toast('Could not load: ' + errText(e), true); } }
-    render();
-    if (user) frameMissing();
+  if (!snap) api = backend;
+  backend.start(async (user) => {
+    api = backend; S.user = user; S.ready = true;
+    if (!user) { S.live = false; S.watches = []; S.images = []; dropSnap(); render(); return; }
+    try { await reload(); } catch (e) { console.error(e); toast('Could not load: ' + errText(e), true); }
+    S.live = true; goLive(backend);
+    if (!formOpen() && !S.viewer) render(); else saveSnapSoon();
+    frameMissing();
   });
   if (!DEMO && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
