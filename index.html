@@ -10,25 +10,23 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg:#080b16;--surface:#0d1122;--surface2:#131833;--surface3:#1a2044;
   --border:#1e2548;--text:#e8eaf0;--muted:#7a82a6;
   --silver:#d7dae0;--silver2:#b8bcc6;--face:#e6e8ec;--red:#e85454;
-  --serif:'Libre Caslon Text',Georgia,'Times New Roman',serif;
+  --sans:Helvetica,'Helvetica Neue',Arial,sans-serif;
   --metal:linear-gradient(180deg,#f1f2f5 0%,#c3c7d0 55%,#9aa0ac 100%);
   --raised:0 1px 0 #6f7482,0 2px 3px rgba(0,0,0,.75);
 }
 html{font-size:16px}
-body{font-family:var(--serif);background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button,input{font-family:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 [hidden]{display:none!important}
-.wrap{max-width:900px;margin:0 auto;padding:0 24px calc(40px + env(safe-area-inset-bottom))}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px calc(104px + env(safe-area-inset-bottom))}
 
 /* header */
 .head{margin:0 -24px 20px;padding:calc(20px + env(safe-area-inset-top)) 24px 16px;border-bottom:1px solid var(--border)}
@@ -41,7 +39,7 @@ a{color:inherit;text-decoration:none}
 .status{font-size:.8rem;line-height:20px;color:var(--silver);margin-bottom:12px}
 .status button{border:none;background:none;color:var(--silver);text-decoration:underline;font-size:inherit;padding:0 0 0 8px;height:20px}
 .link-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0;border:none;background:none;font-size:.82rem;letter-spacing:.5px;color:var(--muted)}
-.link-btn.silver{color:var(--silver);font-weight:700}
+.link-btn.silver{color:var(--silver);font-weight:600}
 
 /* wall */
 .chips{display:flex;gap:5px;margin-bottom:20px;overflow-x:auto;scrollbar-width:none}
@@ -54,30 +52,31 @@ a{color:inherit;text-decoration:none}
 .card-img{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--surface2);margin-bottom:12px}
 .card-img img,.thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .noimg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.72rem;letter-spacing:1px;text-transform:uppercase}
-.mono{position:absolute;bottom:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--metal);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 4px rgba(0,0,0,.5);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
-.card-name{font-size:1.06rem;line-height:22px;color:var(--face);text-shadow:var(--raised);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card-maker{font-size:.75rem;line-height:16px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mono{position:absolute;bottom:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--metal);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 4px rgba(0,0,0,.5);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600}
+.card-name{font-size:1rem;line-height:21px;font-weight:500;color:var(--face);text-shadow:var(--raised);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-maker{font-size:.78rem;line-height:17px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .empty{padding:56px 0;text-align:center;color:var(--muted);font-size:.9rem;line-height:1.6}
 
 /* watch page */
 .hero{position:relative;display:block;width:100%;max-width:520px;aspect-ratio:1;margin:0 auto 20px;padding:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface2)}
 .hero img{display:block;width:100%;height:100%;object-fit:cover}
 .wtitle{margin-bottom:28px}
-.wtitle h1{font-size:1.7rem;line-height:36px;font-weight:400;color:var(--face);text-shadow:0 1px 0 #7b808d,0 2px 4px rgba(0,0,0,.75);overflow-wrap:anywhere}
+.wtitle h1{font-size:1.55rem;line-height:32px;font-weight:500;color:var(--face);text-shadow:0 1px 0 #7b808d,0 2px 4px rgba(0,0,0,.75);overflow-wrap:anywhere}
 .wtitle h1.untitled{color:var(--muted);text-shadow:none}
 .wtitle .maker{font-size:.9rem;line-height:20px;color:var(--silver2);margin-top:4px}
-.wtitle .cats{font-size:.68rem;line-height:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:10px}
-.wtitle .roam{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;font-size:.82rem;color:var(--silver);text-decoration:underline}
+.wtitle .cats{font-size:.68rem;line-height:16px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.wtitle .links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:6px}
+.wtitle .roam{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.88rem;color:var(--silver);text-decoration:underline}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 img.fit{position:absolute;max-width:none;object-fit:fill}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border-radius:8px;font-size:.82rem;font-weight:700;letter-spacing:.5px;border:1px solid var(--border);background:transparent;color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border-radius:8px;font-size:.82rem;font-weight:600;letter-spacing:.5px;border:1px solid var(--border);background:transparent;color:var(--text)}
 .btn.metal{border:none;background:var(--metal);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 4px rgba(0,0,0,.5);color:var(--bg)}
 .btn.danger{border-color:var(--red);color:var(--red)}
 .btn:disabled{opacity:.5;cursor:default}
-.label{font-size:.68rem;line-height:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.label{font-size:.68rem;line-height:16px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
 .thumb{position:relative;aspect-ratio:1;padding:0;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--surface)}
-.thumb .n{position:absolute;left:8px;bottom:6px;font-size:.875rem;line-height:18px;font-weight:700;font-variant-numeric:lining-nums;color:var(--face);text-shadow:var(--raised)}
+.thumb .n{position:absolute;left:8px;bottom:6px;font-size:.875rem;line-height:18px;font-weight:600;font-variant-numeric:lining-nums;color:var(--face);text-shadow:var(--raised)}
 .thumb .cover-dot{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--metal)}
 
 /* sign-in */
@@ -102,20 +101,23 @@ img.fit{position:absolute;max-width:none;object-fit:fill}
 .menu-row svg{color:var(--muted);flex-shrink:0}
 .menu-row.on{color:var(--face);text-shadow:var(--raised)}
 .menu-row .tick{margin-left:auto;width:10px;height:10px;border-radius:50%;background:var(--metal)}
-.menu-label{font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:16px 4px 4px}
+.menu-label{font-size:.68rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:16px 4px 4px}
 .menu-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
 .menu-foot span{font-size:.75rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.add-btn{height:36px;padding:0 15px;border:none;border-radius:18px;background:var(--metal);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 4px rgba(0,0,0,.5);color:var(--bg);font-size:.74rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.fab{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;height:44px;padding:0 26px;border-radius:22px;border:1px solid rgba(215,218,224,.22);background:rgba(13,17,34,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 18px rgba(0,0,0,.45);color:var(--silver2);font-size:.78rem;font-weight:500;letter-spacing:3px;text-indent:3px;text-transform:uppercase}
+.menu.bottom{top:auto;bottom:calc(72px + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);width:min(300px,calc(100% - 24px));padding:4px 16px}
+.hint{font-size:.8rem;line-height:1.45;color:var(--muted);margin-top:8px}
+.paste-row{display:flex;gap:8px}.paste-row .fi{flex:1;min-width:0}.paste-row .btn{height:46px;padding:0 14px}
 
 /* form sheet */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto}
 .sheet{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border)}
-.sheet-head h2{font-size:1.2rem;font-weight:400;color:var(--face);text-shadow:var(--raised)}
+.sheet-head h2{font-size:1.15rem;font-weight:500;color:var(--face);text-shadow:var(--raised)}
 .sheet-body{padding:20px 24px}
 .sheet-foot{display:flex;justify-content:space-between;gap:10px;padding:16px 24px 20px;border-top:1px solid var(--border);flex-wrap:wrap}
 .fg{margin-bottom:18px}
-.fl{display:block;font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.fl{display:block;font-size:.68rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .fi{width:100%;height:46px;padding:0 14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:.95rem}
 .checks{display:flex;gap:6px;flex-wrap:wrap}
 .quick-btns{display:flex;flex-direction:column;gap:10px}
@@ -142,7 +144,7 @@ img.fit{position:absolute;max-width:none;object-fit:fill}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(8,11,22,.6);color:#fff;display:flex;align-items:center;justify-content:center}
 .nav.prev{left:10px}.nav.next{right:10px}
 
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;max-width:calc(100% - 32px);padding:12px 18px;border-radius:10px;background:var(--surface3);border:1px solid var(--border);font-size:.85rem;line-height:1.4}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));width:max-content;transform:translateX(-50%);z-index:300;max-width:calc(100% - 32px);padding:12px 18px;border-radius:10px;background:var(--surface3);border:1px solid var(--border);font-size:.85rem;line-height:1.4}
 .toast.err{border-color:var(--red);color:#ffd6d6}
 .demo{margin:-20px -24px 20px;padding:8px 24px;background:var(--surface2);border-bottom:1px solid var(--border);font-size:.75rem;color:var(--silver2);text-align:center}
 </style>
@@ -159,7 +161,7 @@ const DEMO = !firebaseConfig || !firebaseConfig.apiKey;
 const COLLECTIONS = ['Built', 'Purchased', 'Inspiration', 'Favorite'];
 const FB = 'https://www.gstatic.com/firebasejs/11.6.0/';
 const DISPLAY_MAX = 2048, THUMB_MAX = 900, READ_MAX = 1024;
-const READ_URL = DEMO ? '' : `https://us-central1-${firebaseConfig.projectId}.cloudfunctions.net/readWatchImage`;
+const FN = DEMO ? '' : `https://us-central1-${firebaseConfig.projectId}.cloudfunctions.net/`;
 
 // ---------- small helpers ----------
 const $ = (s, el = document) => el.querySelector(s);
@@ -169,6 +171,7 @@ const icon = (p, size = 20) => `<svg width="${size}" height="${size}" viewBox="0
 const I = {
   back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', out: '<path d="M8 16L16 8M9 8h7v7"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  photo: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="M4.5 17l5-4.5 3.5 3 3-2.5 4 4"/>', link: '<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
 };
 let toastTimer;
 function toast(msg, isErr = false) {
@@ -215,7 +218,8 @@ const extOf = (file) => {
 };
 
 // ---------- data backends ----------
-// Both expose: start(onUser), signIn(), signOut(), load(), saveWatch(w), deleteWatch(w, imgs), addImage(watchId, file), deleteImage(img)
+// Both expose: start(onUser), signIn(), signOut(), load(), saveWatch(w), saveImage(im), deleteWatch(w, imgs), addImage(watchId, file), deleteImage(img),
+// readImage(file), readStored(im), importPage(url, tags)
 async function firebaseBackend() {
   const [{ initializeApp }, A, F, St] = await Promise.all([
     import(FB + 'firebase-app.js'), import(FB + 'firebase-auth.js'), import(FB + 'firebase-firestore.js'), import(FB + 'firebase-storage.js'),
@@ -264,13 +268,17 @@ async function firebaseBackend() {
       await F.setDoc(docRef('images', id), img);
       return img;
     },
-    async readImage(file) {
-      const image = await readCopy(file); if (!image) return null;
+    // Calls one of the Cloud Functions as the signed-in user. A failure carries the reason the function gave.
+    async call(name, body) {
       const token = await auth.currentUser.getIdToken();
-      const r = await fetch(READ_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ image, mediaType: 'image/jpeg' }) });
-      if (!r.ok) throw new Error('read ' + r.status);
-      return await r.json();
+      let r; try { r = await fetch(FN + name, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(body) }); } catch (e) { throw new Error('no connection to the server'); }
+      const data = await r.json().catch(() => null);
+      if (!r.ok) throw new Error((data && data.error) || 'the server answered ' + r.status);
+      return data;
     },
+    async readImage(file) { const image = await readCopy(file); return image ? this.call('readWatchImage', { image }) : null; },
+    readStored(im) { return this.call('readWatchImage', { imageId: im.id }); },
+    importPage(url, tags) { return this.call('importPage', { url, tags }); },
     async deleteImage(img) {
       for (const p of [img.origPath, img.displayPath, img.thumbPath]) {
         if (p) { try { await St.deleteObject(St.ref(storage, p)); } catch (e) { if (e.code !== 'storage/object-not-found') throw e; } }
@@ -305,13 +313,20 @@ function demoBackend() {
       const img = { id: uid(), watchId, origUrl: u, displayUrl: v.display ? URL.createObjectURL(v.display) : u, thumbUrl: v.thumb ? URL.createObjectURL(v.thumb) : u, thumbMax: v.thumb ? THUMB_MAX : 0, w: v.w, h: v.h, fileName: file.name, bytes: file.size, source: 'own', order: Date.now(), createdAt: Date.now() };
       images.push(img); return img;
     },
+    readStored: async (im) => { await new Promise((r) => setTimeout(r, 30)); if (/fail/.test(location.search)) throw new Error('demo failure'); return { name: '', maker: '', price: '', box: String(im.origUrl).startsWith('data:image/svg') ? { x: 0.18, y: 0.18, w: 0.64, h: 0.64 } : null }; },
+    importPage: async (url, tags) => {
+      await new Promise((r) => setTimeout(r, 400)); if (/fail/.test(url)) throw new Error('The site refused the request (403). It blocks automated requests.');
+      const w = { id: uid(), name: 'Demo Import', maker: 'Demo Maker', price: '$2,000', tags, roamUrl: '', sourceUrl: url, coverId: '', createdAt: Date.now(), updatedAt: Date.now() }; watches.push(w);
+      for (let k = 0; k < 2; k++) { const u = dial(k ? '#6b1f2a' : '#0f5a4a', '#2b2f38'); images.push({ id: uid(), watchId: w.id, origUrl: u, displayUrl: u, thumbUrl: u, thumbMax: THUMB_MAX, w: 200, h: 200, order: Date.now() + k, createdAt: Date.now(), source: 'web', sourceUrl: url, ...(k ? {} : { focus: { x: 0.18, y: 0.18, w: 0.64, h: 0.64 } }) }); }
+      return { ok: true, watchId: w.id, saved: 'Demo Maker Demo Import, 2 pictures', note: '' };
+    },
     readImage: async (file) => ({ ...(/read/i.test(file.name || '') ? { name: 'Demo Name', maker: 'Demo Maker', price: '$1,000' } : { name: '', maker: '', price: '' }), box: /nobox/i.test(file.name || '') ? null : { x: 0.25, y: 0.1667, w: 0.5, h: 0.6667 } }),
     deleteImage: async (img) => { images.splice(images.findIndex((x) => x.id === img.id), 1); },
   };
 }
 
 // ---------- state ----------
-const S = { ready: false, user: null, watches: [], images: [], filter: 'All', q: '', form: null, viewer: null, busy: '', armed: '', menu: false, searchOpen: false, sheet: '', quick: null, adjust: null, readOff: false };
+const S = { ready: false, user: null, watches: [], images: [], filter: 'All', q: '', form: null, viewer: null, busy: '', armed: '', menu: false, searchOpen: false, sheet: '', quick: null, adjust: null, add: false, link: null, framing: false, frameOff: false };
 const nameOf = (w) => (w.name || '').trim() || 'Untitled watch';
 const small = (im) => ((im.thumbMax || 0) >= 900 ? im.thumbUrl : im.displayUrl);
 // Where to put a photo inside a square so the watch fills about three quarters of it.
@@ -357,12 +372,13 @@ function wallHtml() {
   }).join('');
   const nImg = S.images.length, nW = S.watches.length;
   return `<div class="wrap" data-drop="wall">
-${headHtml(`<button class="icon-btn" data-act="menu" aria-label="Menu">${icon(I.menu, 22)}</button>`, '<h1><img class="title-img" src="title-watch-collector.svg" alt="Watch Collector"></h1>', '<button class="add-btn" data-act="new">Add</button>')}
+${headHtml(`<button class="icon-btn" data-act="menu" aria-label="Menu">${icon(I.menu, 22)}</button>`, '<h1><img class="title-img" src="title-watch-collector.svg" alt="Watch Collector"></h1>', '')}
 ${S.busy ? `<div class="status" role="status">${esc(S.busy)}</div>` : ''}
 ${q ? `<div class="status">Search: ${esc(S.q.trim())}<button data-act="clear-q">Clear</button></div>` : ''}
 ${S.filter !== 'All' ? `<div class="status">Showing: ${esc(S.filter)}<button data-act="filter" data-v="All">Show all</button></div>` : ''}
 <div class="count">${nW} ${nW === 1 ? 'watch' : 'watches'}, ${nImg} ${nImg === 1 ? 'image' : 'images'}</div>
-${list.length ? `<div class="grid">${cards}</div>` : `<div class="empty">${nW ? 'No watches match.' : 'No watches yet.<br>Tap Add and choose a photo.'}</div>`}
+${list.length ? `<div class="grid">${cards}</div>` : `<div class="empty">${nW ? 'No watches match.' : 'No watches yet.<br>Tap Add to choose a photo or paste a link.'}</div>`}
+<button class="fab" data-act="add" aria-haspopup="dialog">Add</button>
 </div>`;
 }
 function watchHtml(w) {
@@ -372,11 +388,12 @@ function watchHtml(w) {
   const thumbs = others.map((im) => `<button class="thumb" data-act="view" data-id="${esc(im.id)}" aria-label="Open photo full screen">${tile(im, '')}</button>`).join('');
   const sub = [w.maker, w.price].filter(Boolean).join(' · ');
   const cats = COLLECTIONS.filter((c) => (w.tags || []).includes(c));
+  let src = ''; if (/^https?:\/\//i.test(w.sourceUrl || '')) { try { src = new URL(w.sourceUrl).hostname.replace(/^www\./, ''); } catch (e) { /* not an address */ } }
   return `<div class="wrap" data-drop="watch">
 ${headHtml(`<a class="link-btn" href="#/">${icon(I.back, 18)}Back</a>`, '', `<button class="icon-btn end" data-act="sheet-watch" aria-label="Watch menu">${icon(I.more, 22)}</button>`)}
 ${S.busy ? `<div class="status" role="status">${esc(S.busy)}</div>` : ''}
 ${cov ? `<button class="hero" data-act="view" data-id="${esc(cov.id)}" aria-label="Open photo full screen">${tile(cov, nameOf(w), true)}</button>` : '<div class="hero"><span class="noimg">No image</span></div>'}
-<div class="wtitle"><h1${w.name ? '' : ' class="untitled"'}>${esc(nameOf(w))}</h1>${sub ? `<div class="maker">${esc(sub)}</div>` : ''}${cats.length ? `<div class="cats">${cats.join(' · ')}</div>` : ''}${w.roamUrl ? `<a class="roam" href="${esc(w.roamUrl)}" target="_blank" rel="noopener">Open in Roam${icon(I.out, 16)}</a>` : ''}</div>
+<div class="wtitle"><h1${w.name ? '' : ' class="untitled"'}>${esc(nameOf(w))}</h1>${sub ? `<div class="maker">${esc(sub)}</div>` : ''}${cats.length ? `<div class="cats">${cats.join(' · ')}</div>` : ''}${w.roamUrl || src ? `<div class="links">${w.roamUrl ? `<a class="roam" href="${esc(w.roamUrl)}" target="_blank" rel="noopener">Open in Roam${icon(I.out, 16)}</a>` : ''}${src ? `<a class="roam" href="${esc(w.sourceUrl)}" target="_blank" rel="noopener">${esc(src)}${icon(I.out, 16)}</a>` : ''}</div>` : ''}</div>
 ${others.length ? `<h2 class="label">More photos</h2><div class="thumbs">${thumbs}</div>` : ''}
 </div>`;
 }
@@ -403,6 +420,23 @@ function quickHtml() {
 <div class="sheet-body"><div class="pending" style="margin:0 0 16px">${S.quick.files.map((p) => `<div><img src="${p.url}" alt=""></div>`).join('')}</div>
 <div class="quick-btns"><button class="btn metal" data-act="quick-one">One watch with ${n} photos</button><button class="btn" data-act="quick-each">${n} separate watches</button></div></div>
 </div></div>`;
+}
+// What the Add button offers.
+function addHtml() {
+  return `<div class="menu-bg" data-act="add-bg"><div class="menu bottom" role="dialog" aria-label="Add">
+<button class="menu-row" data-act="add-photos">${icon(I.photo)}Photos</button><button class="menu-row" data-act="add-link">${icon(I.link)}Web page link</button>
+</div></div>`;
+}
+function linkHtml() {
+  const l = S.link;
+  return `<div class="overlay" data-act="link-bg"><form class="sheet" id="link-form" novalidate>
+<div class="sheet-head"><h2>Add from a web page</h2><button type="button" class="link-btn" data-act="link-close" aria-label="Close">${icon(I.close)}</button></div>
+<div class="sheet-body">
+<div class="fg"><label class="fl" for="l-url">Page address</label><div class="paste-row"><input class="fi" id="l-url" type="url" inputmode="url" value="${esc(l.url)}" placeholder="https://" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="btn" data-act="link-paste">Paste</button></div>
+<p class="hint">The pictures of the watch and its name, maker and price are pulled from the page.</p></div>
+<div class="fg" style="margin-bottom:0"><span class="fl">Categories</span><div class="tags">${COLLECTIONS.map((c) => `<button type="button" class="chip${l.tags.includes(c) ? ' on' : ''}" data-act="link-tag" data-v="${c}" aria-pressed="${l.tags.includes(c)}">${c}</button>`).join('')}</div></div>
+</div>
+<div class="sheet-foot" style="justify-content:flex-end"><button type="submit" class="btn metal">Get the watch</button></div></form></div>`;
 }
 function menuHtml() {
   const rows = ['All', ...COLLECTIONS].map((c) => `<button class="menu-row${S.filter === c ? ' on' : ''}" data-act="filter" data-v="${c}" aria-pressed="${S.filter === c}">${c}${S.filter === c ? '<span class="tick" aria-hidden="true"></span>' : ''}</button>`).join('');
@@ -432,7 +466,7 @@ function sheetHtml(w) {
   } else {
     const im = S.images.find((i) => i.id === S.viewer); if (!im) return '';
     const isCover = coverOf(w) && coverOf(w).id === im.id;
-    rows = `${isCover ? '<div class="menu-row on">This is the cover<span class="tick" aria-hidden="true"></span></div>' : '<button class="menu-row" data-act="cover">Make it the cover</button>'}${im.w && im.h ? '<button class="menu-row" data-act="adjust">Adjust framing</button>' : ''}<a class="menu-row" href="${esc(im.origUrl)}" target="_blank" rel="noopener" data-act="sheet-close">Open original</a><button class="menu-row danger" data-act="del-img">${S.armed === 'img' ? 'Tap again to delete' : 'Delete image'}</button>`;
+    rows = `${isCover ? '<div class="menu-row on">This is the cover<span class="tick" aria-hidden="true"></span></div>' : '<button class="menu-row" data-act="cover">Make it the cover</button>'}${canRead(im) ? '<button class="menu-row" data-act="reframe">Frame automatically</button>' : ''}${im.w && im.h ? '<button class="menu-row" data-act="adjust">Adjust framing</button>' : ''}<a class="menu-row" href="${esc(im.origUrl)}" target="_blank" rel="noopener" data-act="sheet-close">Open original</a><button class="menu-row danger" data-act="del-img">${S.armed === 'img' ? 'Tap again to delete' : 'Delete image'}</button>`;
   }
   return `<div class="menu-bg top" data-act="sheet-bg"><div class="menu right" role="dialog" aria-label="Menu">${rows}</div></div>`;
 }
@@ -467,7 +501,7 @@ function render() {
   const w = r.view === 'watch' ? S.watches.find((x) => x.id === r.id) : null;
   if (r.view === 'watch' && !w) { location.hash = '#/'; return; }
   const keepFocus = document.activeElement && document.activeElement.id === 'q';
-  el.innerHTML = (w ? watchHtml(w) : wallHtml()) + (S.form ? formHtml() : '') + (S.quick ? quickHtml() : '') + (S.menu && !w ? menuHtml() : '') + (w && S.viewer ? viewerHtml(w) : '') + (w && S.sheet ? sheetHtml(w) : '') + (w && S.adjust ? adjustHtml() : '');
+  el.innerHTML = (w ? watchHtml(w) : wallHtml()) + (S.form ? formHtml() : '') + (S.quick ? quickHtml() : '') + (S.menu && !w ? menuHtml() : '') + (S.add && !w ? addHtml() : '') + (S.link ? linkHtml() : '') + (w && S.viewer ? viewerHtml(w) : '') + (w && S.sheet ? sheetHtml(w) : '') + (w && S.adjust ? adjustHtml() : '');
   if (keepFocus && $('#q')) { const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
 }
 
@@ -507,29 +541,75 @@ async function uploadTo(w, files, label = '', fill = false) {
   readAll(w, pairs, fill);
   return done;
 }
-// After a photo is saved, ask the reader where the watch sits in it, so tiles can frame it.
-// For the first photo of a new watch it also fills name, maker and price, but only fields still empty.
+// ---------- reading a photo: where the watch sits, and its name, maker and price ----------
+const canRead = (im) => !!(im && im.w && im.h && (DEMO || im.displayPath));
+const reading = new Set(); // photos being read right now, so the catch-up pass leaves them alone
+const formOpen = () => !!(S.form || S.link || S.quick || S.adjust);
+// Stores the watch's position on the photo. False when the reader found no watch.
+function applyBox(im, got) {
+  const b = got && got.box;
+  if (!b || ![b.x, b.y, b.w, b.h].every((n) => typeof n === 'number' && isFinite(n)) || b.w <= 0.04 || b.h <= 0.04) return false;
+  const c01 = (n) => Math.min(1, Math.max(0, n));
+  im.focus = { x: c01(b.x), y: c01(b.y), w: c01(b.w), h: c01(b.h) };
+  return true;
+}
+// Fills name, maker and price, but only the ones still empty.
+async function fillDetails(w, got, announce) {
+  const patch = {};
+  for (const key of ['name', 'maker', 'price']) { const v = typeof got[key] === 'string' ? got[key].trim().slice(0, 120) : ''; if (v && !(w[key] || '').trim()) patch[key] = v; }
+  if (!Object.keys(patch).length) return;
+  try { await patchWatch(w, patch); if (announce) toast('Read from the image: ' + [patch.name, patch.maker, patch.price].filter(Boolean).join(', ')); } catch (e) { console.error(e); }
+}
+// After new photos are saved. The first photo of a new watch also fills its details.
 async function readAll(w, pairs, fill) {
-  for (let k = 0; k < pairs.length; k++) {
-    if (S.readOff) return;
-    const [img, file] = pairs[k];
-    let got;
-    try { got = await api.readImage(file); } catch (e) { console.warn('Reading from the image is unavailable', e); S.readOff = true; return; }
-    if (!got) continue;
-    const b = got.box, cur = S.images.find((i) => i.id === img.id);
-    if (cur && b && [b.x, b.y, b.w, b.h].every((n) => typeof n === 'number' && isFinite(n)) && b.w > 0.04 && b.h > 0.04) {
-      const c01 = (n) => Math.min(1, Math.max(0, n));
-      cur.focus = { x: c01(b.x), y: c01(b.y), w: c01(b.w), h: c01(b.h) };
+  pairs.forEach(([img]) => reading.add(img.id));
+  try {
+    for (let k = 0; k < pairs.length; k++) {
+      const [img, file] = pairs[k];
+      let got;
+      try { got = await api.readImage(file); } catch (e) { console.warn(e); toast(`Saved, but the photo could not be read, so framing and details were skipped. Reason: ${e.message}`, true); return; }
+      const cur = S.images.find((i) => i.id === img.id);
+      if (got && cur) { if (!applyBox(cur, got)) cur.focusTried = true; try { await api.saveImage(cur); } catch (e) { console.error(e); } }
+      const curW = S.watches.find((x) => x.id === w.id);
+      if (got && fill && k === 0 && curW) await fillDetails(curW, got, true);
+      reading.delete(img.id);
+      if (!formOpen()) render();
+    }
+  } finally { pairs.forEach(([img]) => reading.delete(img.id)); }
+}
+// Catch-up pass: frames stored photos that were never read, such as ones saved before reading worked.
+// Each photo is tried once. An untitled watch gets its details from its main photo.
+async function frameMissing() {
+  if (S.framing || S.frameOff || !api.readStored) return;
+  S.framing = true;
+  try {
+    const todo = S.images.filter((im) => !im.focus && !im.focusTried && canRead(im) && !reading.has(im.id)).slice(0, 40);
+    for (const im of todo) {
+      let got;
+      try { got = await api.readStored(im); } catch (e) { console.warn(e); S.frameOff = true; toast('Older photos could not be framed. Reason: ' + e.message, true); return; }
+      const cur = S.images.find((i) => i.id === im.id); if (!cur || cur.focus) continue;
+      if (!applyBox(cur, got)) cur.focusTried = true;
       try { await api.saveImage(cur); } catch (e) { console.error(e); }
+      const w = S.watches.find((x) => x.id === cur.watchId), cov = w && coverOf(w);
+      if (w && cov && cov.id === cur.id) await fillDetails(w, got, false);
+      if (!formOpen()) render();
     }
-    const curW = S.watches.find((x) => x.id === w.id);
-    if (fill && k === 0 && curW) {
-      const patch = {};
-      for (const key of ['name', 'maker', 'price']) { const v = typeof got[key] === 'string' ? got[key].trim().slice(0, 120) : ''; if (v && !(curW[key] || '').trim()) patch[key] = v; }
-      if (Object.keys(patch).length) { try { await patchWatch(curW, patch); toast('Read from the image: ' + [patch.name, patch.maker, patch.price].filter(Boolean).join(', ')); } catch (e) { console.error(e); } }
-    }
-    render();
-  }
+  } finally { S.framing = false; }
+}
+// ---------- adding from a web page ----------
+const urlIn = (text) => { const t = String(text || '').trim(); const m = /https?:\/\/[^\s"'<>]+/i.exec(t); if (m) return m[0]; return /^(www\.)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(t) ? 'https://' + t : ''; };
+function syncLink() { const el = $('#l-url'); if (S.link && el) S.link.url = el.value; }
+async function submitLink() {
+  syncLink(); const url = urlIn(S.link.url), tags = COLLECTIONS.filter((c) => S.link.tags.includes(c));
+  if (!url) { toast('Paste the address of a web page. It starts with https://', true); return; }
+  if (S.busy) { toast('Still working. Try again when it finishes.'); return; }
+  S.link = null; S.busy = 'Getting the page and its pictures. This can take a minute.'; render();
+  try {
+    const got = await api.importPage(url, tags);
+    await reload(); S.busy = ''; location.hash = '#/w/' + got.watchId; render();
+    toast('Added: ' + got.saved + (got.note ? '. ' + got.note : ''));
+    frameMissing(); // the server frames the main picture; this frames the rest
+  } catch (e) { console.warn(e); S.busy = ''; render(); toast('That page could not be imported. Reason: ' + e.message, true); }
 }
 async function createFromPhotos(groups) {
   S.quick = null; const made = [];
@@ -562,7 +642,24 @@ async function act(a, t) {
     case 'menu-close': S.menu = false; render(); break;
     case 'clear-q': S.q = ''; render(); break;
     case 'filter': S.filter = t.dataset.v; S.menu = false; render(); break;
-    case 'new': case 'addimg': S.sheet = ''; $('#file').click(); render(); break;
+    case 'add': S.add = true; render(); break;
+    case 'add-photos': case 'addimg': S.add = false; S.sheet = ''; $('#file').click(); render(); break;
+    case 'add-link': S.add = false; S.link = { url: '', tags: [] }; render(); { const el = $('#l-url'); if (el) el.focus(); } break;
+    case 'link-close': S.link = null; render(); break;
+    case 'link-tag': { syncLink(); const v = t.dataset.v, i = S.link.tags.indexOf(v); if (i < 0) S.link.tags.push(v); else S.link.tags.splice(i, 1); render(); break; }
+    case 'link-paste': {
+      let text = ''; try { text = await navigator.clipboard.readText(); } catch (e) { /* not allowed */ }
+      if (!S.link) break;
+      if (urlIn(text)) { S.link.url = urlIn(text); render(); } else { toast(text ? 'The clipboard does not hold a web address.' : 'Tap in the box, then choose Paste.'); const el = $('#l-url'); if (el) el.focus(); }
+      break;
+    }
+    case 'reframe': {
+      const im = S.images.find((i) => i.id === S.viewer); S.sheet = ''; render(); if (!im) break;
+      toast('Looking for the watch');
+      try { const got = await api.readStored(im); if (applyBox(im, got)) { delete im.focusTried; await api.saveImage(im); render(); toast('Framing updated'); } else toast('No watch was found in this photo. Use Adjust framing.', true); }
+      catch (e) { toast('The photo could not be read. Reason: ' + e.message, true); }
+      break;
+    }
     case 'sheet-watch': S.sheet = 'watch'; render(); break;
     case 'sheet-viewer': S.sheet = 'viewer'; render(); break;
     case 'sheet-close': S.sheet = ''; render(); break;
@@ -606,11 +703,11 @@ async function act(a, t) {
 // ---------- events ----------
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-act]'); if (!t) return;
-  const bg = { 'form-bg': 'form', 'quick-bg': 'quick', 'menu-bg': 'menu', 'sheet-bg': 'sheet' }[t.dataset.act];
-  if (bg) { if (e.target === t) { S[bg] = bg === 'menu' ? false : bg === 'sheet' ? '' : null; S.armed = ''; render(); } return; }
+  const bg = { 'form-bg': 'form', 'quick-bg': 'quick', 'menu-bg': 'menu', 'sheet-bg': 'sheet', 'add-bg': 'add', 'link-bg': 'link' }[t.dataset.act];
+  if (bg) { if (e.target === t) { S[bg] = bg === 'menu' || bg === 'add' ? false : bg === 'sheet' ? '' : null; S.armed = ''; render(); } return; }
   act(t.dataset.act, t);
 });
-document.addEventListener('submit', (e) => { if (e.target.id === 'form') { e.preventDefault(); submitForm(); } });
+document.addEventListener('submit', (e) => { if (e.target.id === 'form') { e.preventDefault(); submitForm(); } if (e.target.id === 'link-form') { e.preventDefault(); submitLink(); } });
 document.addEventListener('input', (e) => {
   if (e.target.id === 'q') { S.q = e.target.value; render(); }
   if (e.target.id === 'adj-zoom' && S.adjust) { S.adjust.zoom = +e.target.value; adjApply(); }
@@ -628,13 +725,19 @@ document.addEventListener('pointerup', () => { drag = null; });
 document.addEventListener('pointercancel', () => { drag = null; });
 document.addEventListener('search', (e) => { if (e.target.id === 'q') { S.menu = false; render(); } }, true);
 $('#file').addEventListener('change', (e) => { stageFiles(e.target.files); e.target.value = ''; });
-document.addEventListener('paste', (e) => { const files = e.clipboardData && e.clipboardData.files; if (files && files.length && !S.form) { e.preventDefault(); stageFiles(files); } });
+document.addEventListener('paste', (e) => {
+  const cd = e.clipboardData; if (!cd || S.form) return;
+  if (cd.files && cd.files.length) { e.preventDefault(); stageFiles(cd.files); return; }
+  // A web address pasted anywhere outside a text box opens the link sheet with it filled in.
+  const typing = /^(INPUT|TEXTAREA)$/.test((e.target && e.target.tagName) || ''); const url = urlIn(cd.getData('text'));
+  if (url && !typing && S.user && !S.link && !S.quick && !S.viewer) { e.preventDefault(); S.menu = false; S.add = false; S.link = { url, tags: [] }; render(); }
+});
 document.addEventListener('dragover', (e) => { if (S.user && !S.form) e.preventDefault(); });
 document.addEventListener('drop', (e) => { if (e.dataTransfer && e.dataTransfer.files.length) { e.preventDefault(); stageFiles(e.dataTransfer.files); } });
 document.addEventListener('keydown', (e) => {
   if (S.adjust) { if (e.key === 'Escape') act('adjust-cancel'); }
   else if (S.viewer && !S.sheet) { if (e.key === 'Escape') act('view-close'); if (e.key === 'ArrowLeft') act('view-step', { dataset: { d: -1 } }); if (e.key === 'ArrowRight') act('view-step', { dataset: { d: 1 } }); }
-  else if (e.key === 'Escape' && (S.form || S.quick || S.menu || S.sheet)) { S.form = null; S.quick = null; S.menu = false; S.sheet = ''; render(); }
+  else if (e.key === 'Escape' && (S.form || S.quick || S.menu || S.sheet || S.add || S.link)) { S.form = null; S.quick = null; S.menu = false; S.sheet = ''; S.add = false; S.link = null; render(); }
 });
 let touchX = null;
 document.addEventListener('touchstart', (e) => { touchX = S.viewer && !S.adjust && !S.sheet && e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
@@ -644,10 +747,10 @@ document.addEventListener('touchend', (e) => {
 }, { passive: true });
 // Pick up watches that arrived through the share sheet while the app was in the background.
 document.addEventListener('visibilitychange', async () => {
-  if (document.visibilityState !== 'visible' || !S.user || S.busy || S.form || S.quick) return;
-  try { await reload(); render(); } catch (e) { console.warn(e); }
+  if (document.visibilityState !== 'visible' || !S.user || S.busy || formOpen() || S.framing || reading.size) return;
+  try { await reload(); render(); frameMissing(); } catch (e) { console.warn(e); }
 });
-window.addEventListener('hashchange', () => { S.adjust = null; S.viewer = null; S.form = null; S.armed = ''; S.menu = false; S.sheet = ''; render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { S.adjust = null; S.viewer = null; S.form = null; S.armed = ''; S.menu = false; S.sheet = ''; S.add = false; S.link = null; render(); window.scrollTo(0, 0); });
 
 // ---------- start ----------
 (async () => {
@@ -658,6 +761,7 @@ window.addEventListener('hashchange', () => { S.adjust = null; S.viewer = null; 
     S.user = user; S.ready = true;
     if (user) { try { await reload(); } catch (e) { console.error(e); toast('Could not load: ' + errText(e), true); } }
     render();
+    if (user) frameMissing();
   });
   if (!DEMO && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
